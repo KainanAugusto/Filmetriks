@@ -12,5 +12,6 @@ import { routing } from './i18n/routing';
 export default createMiddleware(routing);
 
 export const config = {
-  matcher: '/((?!api|_next|_vercel|opengraph-image|.*\\..*).*)',
+  // The explicit root also matches a basePath without its trailing slash.
+  matcher: ['/', '/((?!api|_next|_vercel|opengraph-image|.*\\..*).*)'],
 };

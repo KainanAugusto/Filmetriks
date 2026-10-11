@@ -28,3 +28,4 @@ tar -C "$PROJECT_ROOT/deploy" -cf - . | ssh "${SSH_OPTIONS[@]}" "$SERVER_USER@$S
 docker save "$API_IMAGE" "$WEB_IMAGE" | gzip -1 | ssh "${SSH_OPTIONS[@]}" "$SERVER_USER@$SERVER_HOST" 'gzip -dc | docker load >/dev/null'
 ssh "${SSH_OPTIONS[@]}" "$SERVER_USER@$SERVER_HOST" "bash '$REMOTE_RELEASE/install-host.sh' '$RELEASE_TAG'"
 curl --fail --silent --show-error --max-time 30 https://kainan.site/portfolio/filmetriks/api/health
+bash "$PROJECT_ROOT/deploy/check-public.sh"

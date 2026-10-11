@@ -8,6 +8,8 @@ Execute `bash deploy/deploy.sh TAG` na estação de trabalho com Docker iniciado
 
 O prefixo é definido no build por `NEXT_PUBLIC_BASE_PATH`; a URL do cliente por `NEXT_PUBLIC_API_URL`. `SITE_URL` define as URLs canônicas e o sitemap. `API_URL=http://api:3001` é resolvida somente dentro da rede Docker. O Compose de desenvolvimento mantém URLs locais.
 
+O matcher do `proxy.ts` inclui explicitamente `/`: com `basePath`, o padrão genérico exige uma barra após o prefixo e não cobre sozinho `/portfolio/filmetriks`. Sem essa entrada, o Next remove a barra final e a home responde 404 antes da negociação de idioma. `bash deploy/check-public.sh` verifica a entrada exata usada pelo portfólio, com e sem barra, em inglês e português; o deploy executa essa conferência após publicar.
+
 ## Credenciais e configuração
 
 `/srv/apps/filmetriks/.env.credentials` contém somente `TMDB_ACCESS_TOKEN` e/ou `TMDB_API_KEY`, com modo 600. Deve ser provisionado via SSH antes do primeiro deploy e nunca ir para Git ou contexto Docker. `/srv/apps/filmetriks/.env.host` contém as duas referências de imagem publicadas; a versão anterior fica em `.env.previous`.
