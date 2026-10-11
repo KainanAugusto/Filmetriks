@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# env
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+
+# build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Next 16 auto-generates these per-app; agent instructions live in the root
+# CLAUDE.md and docs/. Disabled via `agentRules: false` in next.config.ts.
+apps/web/AGENTS.md
+apps/web/CLAUDE.md
+
+# test
+coverage/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local safety backups (the project is not under git yet)
+.archive/
+.claude/

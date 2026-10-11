@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // CommonJS, not the base's NodeNext: apps/api requires() this package
+    // under CommonJS (NestJS's decorator metadata needs it — see
+    // CLAUDE.md's version-trap notes), so shared must emit CJS output that
+    // resolves for both apps/api's require() and apps/web's bundler import.
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}

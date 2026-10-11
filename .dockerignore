@@ -1,0 +1,17 @@
+# Never send secrets or host builds into the image context: `COPY . .` in the
+# Dockerfiles would otherwise bake .env (the TMDB key) into a build layer.
+.env
+.env.*
+!.env.example
+
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+**/coverage
+
+.git
+.archive
+.claude
+.DS_Store
+**/*.log

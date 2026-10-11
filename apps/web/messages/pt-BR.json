@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "title": "Filmetriks — cinema, medido",
+    "titleTemplate": "%s · Filmetriks",
+    "description": "Descoberta e análise de filmes guiadas por dados: um score explicável para todo filme com 100+ votos no TMDB, similaridade com motivos e números globais reais."
+  },
+  "nav": {
+    "primary": "Principal",
+    "home": "Início",
+    "discover": "Descobrir",
+    "analytics": "Analytics",
+    "map": "Mapa",
+    "compare": "Comparar",
+    "method": "Método",
+    "search": "Buscar filmes e pessoas",
+    "searchShort": "Buscar",
+    "openMenu": "Abrir menu",
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "theme": {
+    "toggle": "Trocar tema",
+    "light": "Tema claro",
+    "dark": "Tema escuro"
+  },
+  "locale": {
+    "label": "Idioma",
+    "en-US": "English",
+    "pt-BR": "Português"
+  },
+  "footer": {
+    "tagline": "Cinema, medido. Todo número deste site leva a um campo do TMDB e pode ser refeito à mão.",
+    "reference": "Referência do score de {date} · {count, plural, one {# filme elegível} other {# filmes elegíveis}}",
+    "method": "Como o score funciona",
+    "data": "Dados"
+  },
+  "common": {
+    "loading": "Carregando…",
+    "error": "Algo deu errado.",
+    "retry": "Tentar de novo",
+    "back": "Voltar",
+    "unavailable": {
+      "title": "O TMDB não está respondendo agora",
+      "body": "Todo número aqui é lido ao vivo do TMDB, e ele não respondeu a tempo. Tente de novo em instantes."
+    },
+    "outOfCompetition": "Fora de competição",
+    "showTable": "Ver os dados em tabela",
+    "sourceGlobal": "Todo o TMDB",
+    "sourceEligible": "Filmes com 100+ votos no TMDB",
+    "votes": "{count, plural, one {# voto} other {# votos}}",
+    "films": "{count, plural, one {# filme} other {# filmes}}",
+    "none": "—",
+    "partial": "parcial",
+    "score": "Filmetriks Score",
+    "offline": "Você está offline. Reconecte-se para carregar os dados atualizados."
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Busque filmes e pessoas…",
+    "hint": "Digite pelo menos 2 caracteres.",
+    "movies": "Filmes",
+    "people": "Pessoas",
+    "empty": "Nada no TMDB corresponde a “{query}”.",
+    "error": "A busca está indisponível agora — o TMDB não respondeu.",
+    "knownFor": "Conhecido por {titles}",
+    "open": "Abrir busca"
+  },
+  "notFound": {
+    "eyebrow": "Erro 404",
+    "title": "Este rolo não está aqui",
+    "body": "O endereço não leva a nenhuma página, ou o filme ou a pessoa não existe no TMDB. Busque por ele:",
+    "home": "Voltar para o início"
+  },
+  "departments": {
+    "Acting": "Atuação",
+    "Directing": "Direção",
+    "Writing": "Roteiro",
+    "Production": "Produção",
+    "Sound": "Som",
+    "Art": "Direção de arte",
+    "Camera": "Fotografia",
+    "Editing": "Montagem",
+    "Costume & Make-Up": "Figurino e maquiagem",
+    "Crew": "Equipe",
+    "Visual Effects": "Efeitos visuais",
+    "Lighting": "Iluminação",
+    "Creator": "Criação"
+  },
+  "home": {
+    "eyebrow": "Edição de {date} · {count, plural, one {# filme elegível} other {# filmes elegíveis}}",
+    "title": "Cinema,",
+    "titleAccent": "medido.",
+    "lede": "Um score que dá para refazer à mão para todo filme com 100+ votos no TMDB: nota do público corrigida pelo tamanho da amostra, engajamento e momentum — pesados, somados e mostrados por inteiro.",
+    "searchCta": "Busque um filme ou uma pessoa",
+    "methodCta": "Como o score funciona",
+    "curve": {
+      "title": "Como os {count} filmes elegíveis são avaliados",
+      "caption": "Média no TMDB de cada filme elegível, em faixas de 0,1. C = {mean} é a média para onde todo score é puxado quando o filme tem poucos votos.",
+      "marker": "C = {mean}",
+      "tableBin": "Faixa de nota",
+      "tableCount": "Filmes"
+    },
+    "nowPlaying": {
+      "title": "Em cartaz",
+      "subtitle": "Nos cinemas — {region} · estreias de {from} a {to}; a maioria ainda não tem 100 votos e roda fora de competição.",
+      "empty": "O TMDB não lista nada em cartaz nesta região agora."
+    },
+    "selection": {
+      "title": "Seleção oficial",
+      "subtitle": "Top 10 por Filmetriks Score entre os {pool} filmes mais bem avaliados e mais votados do TMDB hoje."
+    },
+    "trending": {
+      "title": "Em alta hoje",
+      "subtitle": "O ranking de atenção do TMDB agora — popularidade, não qualidade. Compare com a seleção."
+    },
+    "genres": {
+      "title": "Gêneros com mais filmes elegíveis",
+      "subtitle": "E a parcela de cada um com nota 7,0 ou mais no TMDB.",
+      "share": "{share} com nota 7+",
+      "more": "Todos os gêneros em Analytics"
+    },
+    "method": {
+      "title": "A conta é o produto",
+      "body": "Todo score se abre nas suas partes: a nota corrigida por um prior bayesiano, onde os votos dele ficam entre {count} filmes elegíveis e quanta atenção ele recebe hoje. Nada escondido, nada inventado.",
+      "cta": "Abrir a conta completa de {title}"
+    },
+    "errorTitle": "Esta seção não carregou",
+    "errorBody": "O TMDB não respondeu a tempo. O resto da página continua funcionando."
+  },
+  "movie": {
+    "back": "Filmetriks",
+    "heroScrollHint": "Role",
+    "originalTitle": "Título original: {title}",
+    "directedBy": "Direção",
+    "runtime": "{hours}h{minutes}",
+    "ficha": {
+      "release": "Lançamento",
+      "runtime": "Duração",
+      "language": "Idioma original",
+      "countries": "País de origem",
+      "genres": "Gêneros"
+    },
+    "overviewEnglishOnly": "Sinopse disponível apenas em inglês.",
+    "noOverview": "O TMDB não tem sinopse para este filme.",
+    "measure": {
+      "title": "A medição",
+      "breakdown": "Abrir a conta completa",
+      "outOf10": "de 10"
+    },
+    "axis": {
+      "quality": "Nota do público",
+      "qualityHint": "Média do TMDB, corrigida por quantos votaram",
+      "engagement": "Engajamento",
+      "engagementHint": "Quantos votaram, em percentil",
+      "momentum": "Momentum",
+      "momentumHint": "Atenção hoje, em percentil"
+    },
+    "provisional": {
+      "badge": "Estreia recente — o score ainda vai se mover"
+    },
+    "outOfCompetition": {
+      "body": "Menos de 100 votos no TMDB ({count}). O filme aparece por inteiro, mas só ganha Filmetriks Score quando a amostra for grande o bastante para significar algo.",
+      "link": "Por que 100 votos?",
+      "noReleaseDate": "O TMDB não informa a data de lançamento deste filme. A página fica disponível, mas a medição exige uma data de lançamento e pelo menos 100 votos."
+    },
+    "tmdb": {
+      "title": "Direto do TMDB",
+      "voteAverage": "Nota média",
+      "voteCount": "Votos",
+      "popularity": "Popularidade",
+      "popularityNote": "Unidade própria do TMDB — só faz sentido em percentil"
+    },
+    "trailer": {
+      "title": "Trailer",
+      "play": "Assistir “{name}”",
+      "privacy": "Toca do YouTube; nada carrega até você apertar o play."
+    },
+    "watch": {
+      "title": "Onde assistir",
+      "region": "Região",
+      "flatrate": "Streaming",
+      "free": "Grátis",
+      "ads": "Com anúncios",
+      "rent": "Aluguel",
+      "buy": "Compra",
+      "none": "Nenhum streaming, aluguel ou compra listado em {region}.",
+      "allOptions": "Todas as opções no TMDB",
+      "attribution": "Dados de disponibilidade: JustWatch",
+      "loading": "Carregando opções…",
+      "error": "Não foi possível carregar a disponibilidade nesta região. Tente de novo."
+    },
+    "cast": "Elenco",
+    "as": "como {character}",
+    "similar": {
+      "title": "Filmes parecidos",
+      "subtitle": "Medidos por keywords, gêneros, elenco, direção e década em comum — o motivo é o que entrou na conta.",
+      "match": "{pct} de afinidade",
+      "empty": "Ainda não há vizinhos medidos para este filme."
+    },
+    "reviews": {
+      "title": "O que usuários do TMDB escreveram",
+      "englishOnly": "Nenhuma resenha em português no TMDB — mostrando as em inglês.",
+      "count": "{count, plural, one {# resenha} other {# resenhas}} no TMDB",
+      "rating": "Nota {rating}/10",
+      "readMore": "Ler a resenha completa no TMDB"
+    },
+    "notFound": {
+      "title": "Filme não encontrado",
+      "body": "Não existe filme com este id no TMDB."
+    }
+  },
+  "score": {
+    "eyebrow": "A conta",
+    "title": "Filmetriks Score",
+    "lede": "Três medições de dados reais do TMDB, pesadas e somadas. Todos os insumos estão abaixo; refaça a soma no papel e você chega no mesmo número.",
+    "formula": "A fórmula",
+    "chapter": "Parte {n}",
+    "weight": "Peso",
+    "contribution": "Contribuição",
+    "quality": {
+      "name": "Nota do público",
+      "why": "A nota média do TMDB, corrigida por quantas pessoas votaram. Com poucos votos, a média é puxada para a média de todos os filmes elegíveis; com muitos, quase não se mexe. É o que impede um filme com 3 votos e nota 10 de liderar a lista.",
+      "raw": "R — média no TMDB",
+      "votes": "v — votos",
+      "m": "m — votos para peso pleno",
+      "mean": "C — média dos elegíveis",
+      "corrected": "Q — nota corrigida",
+      "pull": "{own} do peso são os votos do próprio filme; {prior} vem da média.",
+      "chartTitle": "Onde esta nota fica entre os filmes elegíveis",
+      "markerRaw": "R {value}",
+      "markerMean": "C {value}",
+      "markerCorrected": "Q {value}"
+    },
+    "engagement": {
+      "name": "Engajamento",
+      "why": "Quantas pessoas votaram, comparado com todo filme elegível — em percentil, porque “{votes} votos” não diz nada até você saber que supera quase todos os outros.",
+      "chartTitle": "Parcela dos filmes elegíveis com até tantos votos",
+      "axisX": "Votos (escala log)",
+      "axisY": "Parcela dos elegíveis"
+    },
+    "momentum": {
+      "name": "Momentum",
+      "why": "A popularidade de hoje no TMDB, comparada com todo filme elegível. Popularidade é um número proprietário que muda todo dia, então só entra como posição, nunca como nota.",
+      "chartTitle": "Parcela dos filmes elegíveis com até essa popularidade",
+      "axisX": "Popularidade no TMDB (escala log)",
+      "axisY": "Parcela dos elegíveis"
+    },
+    "marker": "Este filme",
+    "percentile": "percentil {value}",
+    "sum": {
+      "title": "A soma",
+      "total": "Filmetriks Score"
+    },
+    "reference": {
+      "title": "A referência usada na medição",
+      "body": "Calculada uma vez por dia a partir das contagens do próprio TMDB: nenhuma cópia do catálogo é guardada em lugar nenhum.",
+      "movieCount": "Filmes elegíveis",
+      "mean": "C — nota média",
+      "m": "m — votos para peso pleno",
+      "date": "Calculada em"
+    },
+    "leftOut": {
+      "title": "O que fica de fora de propósito",
+      "critics": "Sem nota de crítica: o TMDB não tem, então isto também não tem.",
+      "recency": "Sem bônus por ser novo: deixaria um lançamento mediano passar à frente de um clássico. Filme recente recebe um aviso em vez disso.",
+      "genre": "Sem bônus por gênero popular: mediria o gênero, não o filme."
+    },
+    "provisional": "Este é um lançamento recente com menos de 500 votos: o número está certo, mas ainda vai se mover.",
+    "notEligible": {
+      "title": "Este filme roda fora de competição",
+      "body": "Ele tem menos de 100 votos no TMDB (ou não tem data de lançamento), e uma média de tão poucos votos não é uma medição. A página dele está completa, só sem score.",
+      "cta": "Voltar ao filme"
+    }
+  },
+  "person": {
+    "born": "Nascimento: {date}",
+    "bornIn": "Nascimento: {date}, em {place}",
+    "died": "Morte: {date}",
+    "activeYears": "Créditos de {from} a {to}",
+    "asActor": "Como ator",
+    "asDirector": "Como diretor",
+    "movieCount": "{count, plural, one {# filme} other {# filmes}}",
+    "averageRating": "Nota média no TMDB",
+    "averageNote": "Só filmes com 50+ votos",
+    "insufficientSample": "Amostra insuficiente",
+    "insufficientNote": "Menos de 3 filmes com 50+ votos — uma média não significaria nada",
+    "bestMovie": "Melhor avaliado",
+    "topGenres": "Gêneros mais frequentes",
+    "genreLine": "{count, plural, one {# filme} other {# filmes}} · média {rating}",
+    "career": {
+      "title": "Carreira em notas",
+      "subtitle": "Média no TMDB de cada filme com 50+ votos, por ano.",
+      "tooFew": "Poucos filmes avaliados para um gráfico — eles estão listados abaixo.",
+      "sizeNote": "O tamanho de cada ponto acompanha o número de votos.",
+      "chartLabel": "{count, plural, one {# filme} other {# filmes}} por ano de lançamento e média no TMDB"
+    },
+    "filmography": {
+      "title": "Filmografia",
+      "count": "{count, plural, one {# crédito} other {# créditos}}",
+      "director": "Direção",
+      "actor": "Atuação",
+      "all": "Tudo",
+      "filterLabel": "Filtrar por função",
+      "showAll": "Mostrar {count, plural, one {o crédito restante} other {os # créditos restantes}}",
+      "as": "como {character}",
+      "upcoming": "Sem votos ainda"
+    },
+    "biography": "Biografia",
+    "noBiography": "O TMDB não tem biografia desta pessoa neste idioma.",
+    "notFound": {
+      "title": "Pessoa não encontrada",
+      "body": "Não existe pessoa com este id no TMDB."
+    },
+    "eyebrow": "Retrospectiva",
+    "metaDescription": "{name} no Filmetriks: filmografia com a nota do TMDB e o Filmetriks Score de cada filme.",
+    "biographyEnglishOnly": "Biografia disponível apenas em inglês.",
+    "readMore": "Ler a biografia inteira",
+    "byTheNumbers": "Em números",
+    "genresNote": "Cada filme conta uma vez, mesmo com crédito em duas funções.",
+    "noCredits": "O TMDB não lista nenhum filme com data de lançamento para esta pessoa."
+  },
+  "analytics": {
+    "eyebrow": "Analytics",
+    "title": "O cinema em números",
+    "subtitle": "Duas escalas, nunca misturadas no mesmo gráfico: todo o TMDB, e os filmes elegíveis para score.",
+    "filters": {
+      "title": "Filtros",
+      "fromYear": "De",
+      "toYear": "Até",
+      "language": "Idioma original",
+      "anyLanguage": "Qualquer idioma",
+      "apply": "Aplicar",
+      "clear": "Limpar filtros",
+      "scopeGenres": "Os filtros valem para o gráfico de gêneros e para o intervalo dos gráficos anuais.",
+      "languageSearch": "Buscar idioma",
+      "noLanguage": "Nenhum idioma com esse nome.",
+      "invalidRange": "O ano inicial precisa ser menor ou igual ao final.",
+      "yearRange": "Intervalo de anos"
+    },
+    "genres": {
+      "title": "Parcela com nota 7,0 ou mais, por gênero",
+      "scope": "{count, plural, one {# filme elegível} other {# filmes elegíveis}} no recorte",
+      "smallSample": "Menos de 10 filmes: parcela não informada",
+      "empty": "Nenhum filme elegível corresponde a esses filtros. Amplie o intervalo de anos ou escolha outro idioma.",
+      "colGenre": "Gênero",
+      "colFilms": "Filmes elegíveis",
+      "colWellRated": "Nota 7+",
+      "colShare": "Parcela",
+      "wellRated": "{count} de {total} com nota 7,0 ou mais",
+      "subtitle": "Entre os filmes com 100+ votos — o mesmo conjunto que recebe Filmetriks Score."
+    },
+    "years": {
+      "title": "Filmes lançados por ano",
+      "partialNote": "{year} ainda está em andamento.",
+      "colYear": "Ano",
+      "colFilms": "Filmes",
+      "partialBar": "Ano em andamento",
+      "subtitle": "Todo filme com data de lançamento no TMDB, contado ano a ano."
+    },
+    "decades": {
+      "title": "Filmes lançados por década",
+      "colDecade": "Década",
+      "label": "Anos {decade}",
+      "partialNote": "Barras claras estão incompletas: cortadas pelo intervalo escolhido ou com o ano em andamento."
+    },
+    "countries": {
+      "title": "Países com mais filmes",
+      "colCountry": "País",
+      "colFilms": "Filmes",
+      "datedOnly": "Contagens acima de 20 mil são refeitas por fatias de data de lançamento (o TMDB limita os totais), então filmes sem data de lançamento ficam de fora.",
+      "map": "Ver todos os países no mapa",
+      "subtitle": "Por país de origem, em todo o TMDB."
+    },
+    "loadError": {
+      "title": "Este gráfico não carregou",
+      "body": "O TMDB não respondeu a tempo. Tente de novo em instantes."
+    }
+  },
+  "map": {
+    "eyebrow": "Mapa mundial",
+    "title": "De onde vêm os filmes",
+    "subtitle": "Todo filme do TMDB por país de origem. Selecione um país para ver os números e os filmes com maior score.",
+    "legend": "Filmes no TMDB",
+    "legendStep": "{from}–{to}",
+    "legendLast": "{from}+",
+    "noData": "Sem dado",
+    "prompt": "Selecione um país no mapa.",
+    "selectLabel": "País",
+    "selectPlaceholder": "Escolha um país",
+    "global": {
+      "title": "Todo o TMDB",
+      "films": "{count, plural, one {# filme} other {# filmes}}"
+    },
+    "eligible": {
+      "title": "Filmes com 100+ votos",
+      "share": "{share} com nota 7,0 ou mais",
+      "smallSample": "Poucos filmes para informar uma parcela",
+      "top": "Maior Filmetriks Score",
+      "noTop": "Ainda não há filmes elegíveis deste país."
+    },
+    "close": "Fechar",
+    "tableTitle": "Todos os países",
+    "searchCountry": "Buscar país",
+    "noCountry": "Nenhum país com esse nome.",
+    "mapLabel": "Mapa-múndi colorido pelo número de filmes de cada país de origem no TMDB",
+    "hint": "Passe o mouse ou toque em um país para ver os números. Países pequenos aparecem como pontos.",
+    "scrollHint": "Arraste para os lados para ver o mapa inteiro.",
+    "loadError": "Não foi possível carregar os números deste país — o TMDB não respondeu a tempo.",
+    "retry": "Tentar de novo",
+    "colCountry": "País",
+    "colFilms": "Filmes",
+    "filmsUnit": "{count, plural, one {filme} other {filmes}}",
+    "eligibleUnit": "{count, plural, one {filme elegível} other {filmes elegíveis}}"
+  },
+  "discover": {
+    "eyebrow": "Descobrir",
+    "title": "Escolha de 3 a 5 filmes de que você gosta",
+    "intro": "Medimos o que eles têm em comum com outros filmes — keywords, gêneros, elenco, direção, década — e recomendamos os que aparecem para várias das suas escolhas. Toda recomendação diz por quê.",
+    "searchPlaceholder": "Busque um filme para adicionar…",
+    "searchEmpty": "Nenhum filme encontrado.",
+    "notEligibleHint": "Precisa de data de lançamento e 100+ votos no TMDB — fora de competição, não pode ser escolhido.",
+    "pickAria": "Adicionar {title} às suas escolhas",
+    "removeAria": "Remover {title} das suas escolhas",
+    "selectionHeading": "Suas escolhas",
+    "selectionCount": "{count} de 5",
+    "pickMore": "{count, plural, one {Escolha mais # filme} other {Escolha mais # filmes}}",
+    "maxReached": "Você já escolheu o máximo de 5.",
+    "clearSelection": "Limpar escolhas",
+    "submitting": "Medindo suas escolhas contra os vizinhos delas…",
+    "resultsHeading": "Recomendados para estas escolhas",
+    "resultsNote": "Afinidade = soma da similaridade com suas escolhas, dividida pelo número de escolhas.",
+    "match": "{pct} de afinidade",
+    "becauseOfLabel": "Porque você escolheu",
+    "emptyResults": {
+      "title": "Nenhuma recomendação desta vez",
+      "body": "Estas escolhas têm pouco em comum com outros filmes. Troque uma delas e tente de novo."
+    },
+    "submitError": "Não foi possível recomendar — o TMDB não respondeu a tempo. Tente de novo.",
+    "suggestionsHeading": "Ou comece por estes",
+    "suggestionsNote": "A seleção oficial de hoje: os maiores Filmetriks Score entre os filmes mais votados do TMDB.",
+    "picked": "Escolhido",
+    "shareHint": "O endereço desta página guarda suas escolhas: dá para voltar a ele ou compartilhar.",
+    "invalidPicks": "Uma das escolhas não pode ser usada (menos de 100 votos ou removida do TMDB). Tire-a da lista e as recomendações voltam.",
+    "searchLabel": "Buscar filme",
+    "searchAgain": "Tentar de novo",
+    "searchError": "A busca não respondeu. Tente de novo."
+  },
+  "compare": {
+    "eyebrow": "Comparar",
+    "title": "Lado a lado",
+    "intro": "Adicione de 2 a 4 filmes. Cada métrica fica alinhada por linha, com o score dividido nas três partes.",
+    "remove": "Remover {title}",
+    "searchPlaceholder": "Busque um filme…",
+    "needMore": "{count, plural, one {Adicione mais # filme para comparar} other {Adicione mais # filmes para comparar}}",
+    "rows": {
+      "score": "Filmetriks Score",
+      "split": "Score em partes",
+      "quality": "Nota do público (Q)",
+      "engagement": "Engajamento",
+      "momentum": "Momentum",
+      "voteAverage": "Média no TMDB",
+      "voteCount": "Votos",
+      "year": "Ano",
+      "runtime": "Duração",
+      "directors": "Direção",
+      "genres": "Gêneros"
+    },
+    "outOfCompetitionCell": "Fora de competição — exige data de lançamento e 100+ votos",
+    "error": "Não foi possível carregar a comparação — o TMDB não respondeu a tempo.",
+    "highest": "Maior desta comparação",
+    "searchLabel": "Buscar filme para comparar",
+    "pickAria": "Adicionar {title} à comparação",
+    "maxReached": "Você já está comparando o máximo de 4 filmes.",
+    "picked": "Na comparação",
+    "example": "Ver um exemplo: três filmes de Christopher Nolan",
+    "metric": "Métrica",
+    "selectionCount": "{count} de 4",
+    "notFound": "Um destes filmes não existe no TMDB. Tire-o da comparação.",
+    "clearSelection": "Limpar comparação",
+    "unavailableFilm": "Filme #{id}"
+  },
+  "method": {
+    "eyebrow": "Método",
+    "title": "Como o Filmetriks mede um filme",
+    "lede": "Seis regras, todas públicas, todas aplicadas a dados ao vivo do TMDB. Nada é guardado: todo número é recalculado a partir dos campos e contagens do próprio TMDB.",
+    "today": "A referência de hoje",
+    "todayBody": "Calculada em {date} a partir das contagens do TMDB: {count} filmes elegíveis, nota média C = {mean}.",
+    "rules": {
+      "eligibility": {
+        "title": "Quem concorre",
+        "body": "Um filme só ganha score com pelo menos 100 votos no TMDB, data de lançamento e sem marcação de adulto ou vídeo. Abaixo disso, a média é ruído — o filme continua com página completa, fora de competição."
+      },
+      "score": {
+        "title": "O score",
+        "body": "{quality} nota do público corrigida por um prior bayesiano (poucos votos puxam para C), {engagement} engajamento (quantos votaram, em percentil), {momentum} momentum (atenção hoje, em percentil). Os pesos somam 100%.",
+        "bodyWithoutWeights": "Nota do público corrigida por um prior bayesiano (poucos votos puxam para C), engajamento (quantos votaram, em percentil) e momentum (atenção hoje, em percentil), pesados e somados. Os pesos do dia aparecem aqui quando o TMDB responde."
+      },
+      "reference": {
+        "title": "A referência, sem banco de dados",
+        "body": "Percentil exige a distribuição inteira. Em vez de copiar o TMDB, o Filmetriks faz ao TMDB umas 110 perguntas de contagem por dia — quantos filmes elegíveis têm pelo menos tantos votos, tal nota — e desenha as distribuições a partir das respostas. O TMDB limita qualquer total a 20.001, então contagens grandes são refeitas por fatias de data de lançamento."
+      },
+      "provisional": {
+        "title": "Lançamentos recentes",
+        "body": "Lançado nos últimos 45 dias com menos de 500 votos: o score aparece com um aviso de que ainda vai se mover. Ser recente nunca soma pontos."
+      },
+      "similarity": {
+        "title": "Similaridade, com motivos",
+        "body": "Os candidatos vêm das recomendações do TMDB e de filmes com keywords em comum; cada um é então medido por keywords (30%), gêneros (30%), 5 primeiros do elenco (15%), direção (10%), produtoras (5%), década (5%) e nota (5%). O motivo mostrado é exatamente o que foi compartilhado."
+      },
+      "recommendations": {
+        "title": "Recomendações",
+        "body": "Com 3 a 5 escolhas, as similaridades são somadas — um filme que é bom vizinho de várias escolhas vence um que é ótimo vizinho de uma só. Sem conta, sem histórico: as escolhas ficam só no endereço da página."
+      }
+    },
+    "notMade": {
+      "title": "O que o Filmetriks não faz",
+      "body": "Sem nota de crítica (o TMDB não tem), sem histórico de popularidade passada (o TMDB não guarda e nada é armazenado aqui), sem contas. Deixar isso de fora é uma decisão, registrada com o motivo."
+    },
+    "example": "Ver aplicado a {title}",
+    "formulas": "As fórmulas",
+    "formulaScore": "Filmetriks Score",
+    "formulaQuality": "Nota do público corrigida",
+    "formulaLegend": "R = média do filme no TMDB · v = votos do filme · m = {m} votos · C = média de todos os elegíveis · E e M = percentis entre os elegíveis, de 0 a 1.",
+    "decisions": "As decisões registradas",
+    "decisionsBody": "Cada escolha — e cada ideia recusada, como banco de dados, nota de crítica ou contas — está documentada com o motivo nos ADRs do repositório."
+  }
+}

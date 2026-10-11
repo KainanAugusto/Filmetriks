@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "title": "Filmetriks — cinema, measured",
+    "titleTemplate": "%s · Filmetriks",
+    "description": "Data-driven movie discovery and analytics: an explainable score for every film with 100+ votes on TMDB, similarity with reasons, and real global numbers."
+  },
+  "nav": {
+    "primary": "Main",
+    "home": "Home",
+    "discover": "Discover",
+    "analytics": "Analytics",
+    "map": "Map",
+    "compare": "Compare",
+    "method": "Method",
+    "search": "Search movies and people",
+    "searchShort": "Search",
+    "openMenu": "Open menu",
+    "skipToContent": "Skip to content"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "locale": {
+    "label": "Language",
+    "en-US": "English",
+    "pt-BR": "Português"
+  },
+  "footer": {
+    "tagline": "Cinema, measured. Every number on this site can be traced to a TMDB field and recomputed by hand.",
+    "reference": "Score reference of {date} · {count, plural, one {# eligible film} other {# eligible films}}",
+    "method": "How the score works",
+    "data": "Data"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "back": "Back",
+    "unavailable": {
+      "title": "TMDB is not answering right now",
+      "body": "Every number here is read live from TMDB, and it didn't respond in time. Try again in a moment."
+    },
+    "outOfCompetition": "Out of competition",
+    "showTable": "Show the data as a table",
+    "sourceGlobal": "All of TMDB",
+    "sourceEligible": "Films with 100+ votes on TMDB",
+    "votes": "{count, plural, one {# vote} other {# votes}}",
+    "films": "{count, plural, one {# film} other {# films}}",
+    "none": "—",
+    "partial": "partial",
+    "score": "Filmetriks Score",
+    "offline": "You’re offline. Reconnect to load the latest data."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search movies and people…",
+    "hint": "Type at least 2 characters.",
+    "movies": "Movies",
+    "people": "People",
+    "empty": "Nothing on TMDB matches “{query}”.",
+    "error": "Search is unavailable right now — TMDB didn't answer.",
+    "knownFor": "Known for {titles}",
+    "open": "Open search"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This reel is missing",
+    "body": "The address doesn't match any page, or the film or person doesn't exist on TMDB. Search for it instead:",
+    "home": "Back to the home page"
+  },
+  "departments": {
+    "Acting": "Acting",
+    "Directing": "Directing",
+    "Writing": "Writing",
+    "Production": "Production",
+    "Sound": "Sound",
+    "Art": "Art",
+    "Camera": "Camera",
+    "Editing": "Editing",
+    "Costume & Make-Up": "Costume & make-up",
+    "Crew": "Crew",
+    "Visual Effects": "Visual effects",
+    "Lighting": "Lighting",
+    "Creator": "Creator"
+  },
+  "home": {
+    "eyebrow": "Edition of {date} · {count, plural, one {# eligible film} other {# eligible films}}",
+    "title": "Cinema,",
+    "titleAccent": "measured.",
+    "lede": "A score you can recompute by hand for every film with 100+ votes on TMDB: audience rating corrected for sample size, engagement and momentum — weighted, summed and shown in full.",
+    "searchCta": "Search a movie or a person",
+    "methodCta": "How the score works",
+    "curve": {
+      "title": "How the {count} eligible films are rated",
+      "caption": "TMDB average of every eligible film, in 0.1-point bins. C = {mean} is the mean every score is pulled toward when a film has few votes.",
+      "marker": "C = {mean}",
+      "tableBin": "Rating range",
+      "tableCount": "Films"
+    },
+    "nowPlaying": {
+      "title": "Now playing",
+      "subtitle": "In theaters in {region} · releases from {from} to {to}; most are too new for 100 votes, so they run out of competition.",
+      "empty": "TMDB lists nothing in theaters for this region right now."
+    },
+    "selection": {
+      "title": "Official selection",
+      "subtitle": "Top 10 by Filmetriks Score among the {pool} best-rated and most-voted films on TMDB today."
+    },
+    "trending": {
+      "title": "Trending today",
+      "subtitle": "TMDB's attention ranking right now — popularity, not quality. Set it against the selection."
+    },
+    "genres": {
+      "title": "Genres with the most eligible films",
+      "subtitle": "And the share of each rated 7.0 or higher on TMDB.",
+      "share": "{share} rated 7+",
+      "more": "All genres in Analytics"
+    },
+    "method": {
+      "title": "The calculation is the product",
+      "body": "Every score opens into its parts: the rating corrected by a Bayesian prior, where its votes sit among {count} eligible films, and how much attention it gets today. Nothing is hidden, nothing is invented.",
+      "cta": "Open the full calculation for {title}"
+    },
+    "errorTitle": "This section didn't load",
+    "errorBody": "TMDB didn't answer in time. The rest of the page still works."
+  },
+  "movie": {
+    "back": "Filmetriks",
+    "heroScrollHint": "Scroll",
+    "originalTitle": "Original title: {title}",
+    "directedBy": "Directed by",
+    "runtime": "{hours}h {minutes}min",
+    "ficha": {
+      "release": "Release",
+      "runtime": "Runtime",
+      "language": "Original language",
+      "countries": "Country of origin",
+      "genres": "Genres"
+    },
+    "overviewEnglishOnly": "Synopsis available in English only.",
+    "noOverview": "TMDB has no synopsis for this film.",
+    "measure": {
+      "title": "The measurement",
+      "breakdown": "Open the full calculation",
+      "outOf10": "of 10"
+    },
+    "axis": {
+      "quality": "Audience rating",
+      "qualityHint": "TMDB average, corrected for how many voted",
+      "engagement": "Engagement",
+      "engagementHint": "How many voted, as a percentile",
+      "momentum": "Momentum",
+      "momentumHint": "Attention today, as a percentile"
+    },
+    "provisional": {
+      "badge": "Recent release — this score will still move"
+    },
+    "outOfCompetition": {
+      "body": "Fewer than 100 votes on TMDB ({count}). The film is shown in full, but it gets no Filmetriks Score until the sample is big enough to mean something.",
+      "link": "Why 100 votes?",
+      "noReleaseDate": "TMDB has no release date for this film. The full page stays available, but a release date and at least 100 votes are needed to measure a score."
+    },
+    "tmdb": {
+      "title": "Straight from TMDB",
+      "voteAverage": "Average rating",
+      "voteCount": "Votes",
+      "popularity": "Popularity",
+      "popularityNote": "TMDB's own unit — only meaningful as a percentile"
+    },
+    "trailer": {
+      "title": "Trailer",
+      "play": "Play “{name}”",
+      "privacy": "Plays from YouTube; nothing loads until you press play."
+    },
+    "watch": {
+      "title": "Where to watch",
+      "region": "Region",
+      "flatrate": "Streaming",
+      "free": "Free",
+      "ads": "With ads",
+      "rent": "Rent",
+      "buy": "Buy",
+      "none": "No streaming, rental or purchase listed in {region}.",
+      "allOptions": "All options on TMDB",
+      "attribution": "Availability data by JustWatch",
+      "loading": "Loading options…",
+      "error": "Could not load availability for this region. Try again."
+    },
+    "cast": "Cast",
+    "as": "as {character}",
+    "similar": {
+      "title": "Similar films",
+      "subtitle": "Measured by shared keywords, genres, cast, director and decade — the reason is what went into the number.",
+      "match": "{pct} match",
+      "empty": "No measured neighbours for this film yet."
+    },
+    "reviews": {
+      "title": "What TMDB users wrote",
+      "englishOnly": "No reviews in Portuguese on TMDB — showing the English ones.",
+      "count": "{count, plural, one {# review} other {# reviews}} on TMDB",
+      "rating": "Rated {rating}/10",
+      "readMore": "Read the full review on TMDB"
+    },
+    "notFound": {
+      "title": "Movie not found",
+      "body": "There is no movie with this id on TMDB."
+    }
+  },
+  "score": {
+    "eyebrow": "The calculation",
+    "title": "Filmetriks Score",
+    "lede": "Three measurements of real TMDB data, weighted and added up. Every input is below; redo the sum on paper and you land on the same number.",
+    "formula": "The formula",
+    "chapter": "Part {n}",
+    "weight": "Weight",
+    "contribution": "Contribution",
+    "quality": {
+      "name": "Audience rating",
+      "why": "TMDB's average rating, corrected for how many people voted. With few votes, the average is pulled toward the mean of all eligible films; with many, it barely moves. This is what stops a film with 3 votes and a 10.0 from topping the list.",
+      "raw": "R — TMDB average",
+      "votes": "v — votes",
+      "m": "m — votes for full weight",
+      "mean": "C — mean of eligible films",
+      "corrected": "Q — corrected rating",
+      "pull": "{own} of the weight is this film's own votes; {prior} comes from the mean.",
+      "chartTitle": "Where this rating sits among eligible films",
+      "markerRaw": "R {value}",
+      "markerMean": "C {value}",
+      "markerCorrected": "Q {value}"
+    },
+    "engagement": {
+      "name": "Engagement",
+      "why": "How many people voted, ranked against every eligible film — a percentile, because “{votes} votes” means nothing until you know that it beats almost every other film.",
+      "chartTitle": "Share of eligible films with at most this many votes",
+      "axisX": "Votes (log scale)",
+      "axisY": "Share of eligible films"
+    },
+    "momentum": {
+      "name": "Momentum",
+      "why": "TMDB's popularity today, ranked against every eligible film. Popularity is a proprietary number that changes daily, so it's only ever used as a position, never shown as a score of its own.",
+      "chartTitle": "Share of eligible films at most this popular",
+      "axisX": "TMDB popularity (log scale)",
+      "axisY": "Share of eligible films"
+    },
+    "marker": "This film",
+    "percentile": "percentile {value}",
+    "sum": {
+      "title": "The sum",
+      "total": "Filmetriks Score"
+    },
+    "reference": {
+      "title": "The reference it was measured against",
+      "body": "Computed once a day from TMDB's own counts: no copy of the catalogue is stored anywhere.",
+      "movieCount": "Eligible films",
+      "mean": "C — mean rating",
+      "m": "m — votes for full weight",
+      "date": "Computed at"
+    },
+    "leftOut": {
+      "title": "What is deliberately left out",
+      "critics": "No critic score: TMDB doesn't have one, so this doesn't either.",
+      "recency": "No bonus for being new: it would let a mediocre release outrank a classic. A recent film gets a warning instead.",
+      "genre": "No bonus for a popular genre: it would measure the genre, not the film."
+    },
+    "provisional": "This is a recent release with fewer than 500 votes: the number is correct, but it will still move.",
+    "notEligible": {
+      "title": "This film runs out of competition",
+      "body": "It has fewer than 100 votes on TMDB (or no release date), and an average over so few votes isn't a measurement. Its page is complete, just without a score.",
+      "cta": "Back to the film"
+    }
+  },
+  "person": {
+    "born": "Born {date}",
+    "bornIn": "Born {date} in {place}",
+    "died": "Died {date}",
+    "activeYears": "Credits {from}–{to}",
+    "asActor": "As actor",
+    "asDirector": "As director",
+    "movieCount": "{count, plural, one {# film} other {# films}}",
+    "averageRating": "Average TMDB rating",
+    "averageNote": "Films with 50+ votes only",
+    "insufficientSample": "Insufficient sample",
+    "insufficientNote": "Fewer than 3 films with 50+ votes — an average would mean nothing",
+    "bestMovie": "Best rated",
+    "topGenres": "Most frequent genres",
+    "genreLine": "{count, plural, one {# film} other {# films}} · average {rating}",
+    "career": {
+      "title": "Career in ratings",
+      "subtitle": "TMDB average of each film with 50+ votes, by year.",
+      "tooFew": "Too few rated films for a chart — they're listed below.",
+      "sizeNote": "Point size follows the number of votes.",
+      "chartLabel": "{count, plural, one {# film} other {# films}} by release year and TMDB average"
+    },
+    "filmography": {
+      "title": "Filmography",
+      "count": "{count, plural, one {# credit} other {# credits}}",
+      "director": "Director",
+      "actor": "Actor",
+      "all": "All",
+      "filterLabel": "Filter by role",
+      "showAll": "Show {count, plural, one {the remaining credit} other {the # remaining credits}}",
+      "as": "as {character}",
+      "upcoming": "No votes yet"
+    },
+    "biography": "Biography",
+    "noBiography": "TMDB has no biography for this person in this language.",
+    "notFound": {
+      "title": "Person not found",
+      "body": "There is no person with this id on TMDB."
+    },
+    "eyebrow": "Retrospective",
+    "metaDescription": "{name} on Filmetriks: a filmography with the TMDB rating and the Filmetriks Score of every film.",
+    "biographyEnglishOnly": "Biography available in English only.",
+    "readMore": "Read the full biography",
+    "byTheNumbers": "By the numbers",
+    "genresNote": "Each film counts once, even with credits in two roles.",
+    "noCredits": "TMDB lists no dated films for this person."
+  },
+  "analytics": {
+    "eyebrow": "Analytics",
+    "title": "Cinema in numbers",
+    "subtitle": "Two scales, never mixed in one chart: all of TMDB, and the films eligible for a score.",
+    "filters": {
+      "title": "Filters",
+      "fromYear": "From",
+      "toYear": "To",
+      "language": "Original language",
+      "anyLanguage": "Any language",
+      "apply": "Apply",
+      "clear": "Clear filters",
+      "scopeGenres": "Filters apply to the genre chart and to the yearly charts' range.",
+      "languageSearch": "Search languages",
+      "noLanguage": "No language by that name.",
+      "invalidRange": "The start year must be less than or equal to the end year.",
+      "yearRange": "Year range"
+    },
+    "genres": {
+      "title": "Share rated 7.0 or higher, by genre",
+      "scope": "{count, plural, one {# eligible film} other {# eligible films}} in scope",
+      "smallSample": "Fewer than 10 films: share not reported",
+      "empty": "No eligible films match these filters. Widen the year range or pick another language.",
+      "colGenre": "Genre",
+      "colFilms": "Eligible films",
+      "colWellRated": "Rated 7+",
+      "colShare": "Share",
+      "wellRated": "{count} of {total} rated 7.0 or higher",
+      "subtitle": "Among films with 100+ votes — the same set that gets a Filmetriks Score."
+    },
+    "years": {
+      "title": "Films released per year",
+      "partialNote": "{year} is still in progress.",
+      "colYear": "Year",
+      "colFilms": "Films",
+      "partialBar": "Year in progress",
+      "subtitle": "Every film with a release date on TMDB, counted year by year."
+    },
+    "decades": {
+      "title": "Films released per decade",
+      "colDecade": "Decade",
+      "label": "{decade}s",
+      "partialNote": "Light bars are incomplete: cut by the chosen range or including the current year."
+    },
+    "countries": {
+      "title": "Countries with the most films",
+      "colCountry": "Country",
+      "colFilms": "Films",
+      "datedOnly": "Counts above 20,000 are rebuilt from release-date slices (TMDB caps its totals), so films with no release date aren't in them.",
+      "map": "See all countries on the map",
+      "subtitle": "By country of origin, across all of TMDB."
+    },
+    "loadError": {
+      "title": "This chart didn't load",
+      "body": "TMDB didn't answer in time. Try again in a moment."
+    }
+  },
+  "map": {
+    "eyebrow": "World map",
+    "title": "Where films come from",
+    "subtitle": "Every film on TMDB by country of origin. Select a country for its numbers and its best-scored films.",
+    "legend": "Films on TMDB",
+    "legendStep": "{from}–{to}",
+    "legendLast": "{from}+",
+    "noData": "No data",
+    "prompt": "Select a country on the map.",
+    "selectLabel": "Country",
+    "selectPlaceholder": "Choose a country",
+    "global": {
+      "title": "All of TMDB",
+      "films": "{count, plural, one {# film} other {# films}}"
+    },
+    "eligible": {
+      "title": "Films with 100+ votes",
+      "share": "{share} rated 7.0 or higher",
+      "smallSample": "Too few films to report a share",
+      "top": "Highest Filmetriks Score",
+      "noTop": "No eligible films from this country yet."
+    },
+    "close": "Close",
+    "tableTitle": "All countries",
+    "searchCountry": "Search countries",
+    "noCountry": "No country by that name.",
+    "mapLabel": "World map shaded by the number of films from each country of origin on TMDB",
+    "hint": "Hover or tap a country to see its numbers. Small countries appear as dots.",
+    "scrollHint": "Drag sideways to see the whole map.",
+    "loadError": "This country's numbers didn't load — TMDB didn't answer in time.",
+    "retry": "Try again",
+    "colCountry": "Country",
+    "colFilms": "Films",
+    "filmsUnit": "{count, plural, one {film} other {films}}",
+    "eligibleUnit": "{count, plural, one {eligible film} other {eligible films}}"
+  },
+  "discover": {
+    "eyebrow": "Discover",
+    "title": "Pick 3 to 5 films you like",
+    "intro": "We measure what they share with other films — keywords, genres, cast, director, decade — and recommend the films that come up for several of your picks. Every recommendation says why.",
+    "searchPlaceholder": "Search a film to add…",
+    "searchEmpty": "No films found.",
+    "notEligibleHint": "Needs a release date and 100+ votes on TMDB — out of competition, so it cannot be selected.",
+    "pickAria": "Add {title} to your picks",
+    "removeAria": "Remove {title} from your picks",
+    "selectionHeading": "Your picks",
+    "selectionCount": "{count} of 5",
+    "pickMore": "{count, plural, one {Choose # more film} other {Choose # more films}}",
+    "maxReached": "You've picked the maximum of 5.",
+    "clearSelection": "Clear picks",
+    "submitting": "Measuring your picks against their neighbours…",
+    "resultsHeading": "Recommended for these picks",
+    "resultsNote": "Match = summed similarity to your picks, divided by the number of picks.",
+    "match": "{pct} match",
+    "becauseOfLabel": "Because you picked",
+    "emptyResults": {
+      "title": "No recommendations this time",
+      "body": "These picks share too little with other films. Swap one of them and try again."
+    },
+    "submitError": "Couldn't get recommendations — TMDB didn't answer in time. Try again.",
+    "suggestionsHeading": "Or start with these",
+    "suggestionsNote": "Today's official selection: the highest Filmetriks Scores among TMDB's most-voted films.",
+    "picked": "Picked",
+    "shareHint": "This page's address holds your picks: you can come back to it or share it.",
+    "invalidPicks": "One of the picks can't be used (fewer than 100 votes, or removed from TMDB). Take it off the list and the recommendations come back.",
+    "searchLabel": "Search for a film",
+    "searchAgain": "Try again",
+    "searchError": "Search didn't respond. Try again."
+  },
+  "compare": {
+    "eyebrow": "Compare",
+    "title": "Side by side",
+    "intro": "Add 2 to 4 films. Every metric is lined up by row, with the score split into its three parts.",
+    "remove": "Remove {title}",
+    "searchPlaceholder": "Search a film…",
+    "needMore": "{count, plural, one {Add # more film to compare} other {Add # more films to compare}}",
+    "rows": {
+      "score": "Filmetriks Score",
+      "split": "Score in parts",
+      "quality": "Audience rating (Q)",
+      "engagement": "Engagement",
+      "momentum": "Momentum",
+      "voteAverage": "TMDB average",
+      "voteCount": "Votes",
+      "year": "Year",
+      "runtime": "Runtime",
+      "directors": "Direction",
+      "genres": "Genres"
+    },
+    "outOfCompetitionCell": "Out of competition — requires a release date and 100+ votes",
+    "error": "Couldn't load the comparison — TMDB didn't answer in time.",
+    "highest": "Highest in this comparison",
+    "searchLabel": "Search for a film to compare",
+    "pickAria": "Add {title} to the comparison",
+    "maxReached": "You're already comparing the maximum of 4 films.",
+    "picked": "In comparison",
+    "example": "See an example: three Christopher Nolan films",
+    "metric": "Metric",
+    "selectionCount": "{count} of 4",
+    "notFound": "One of these films doesn't exist on TMDB. Take it out of the comparison.",
+    "clearSelection": "Clear comparison",
+    "unavailableFilm": "Film #{id}"
+  },
+  "method": {
+    "eyebrow": "Method",
+    "title": "How Filmetriks measures a film",
+    "lede": "Six rules, all public, all applied to live TMDB data. Nothing is stored: every number is recomputed from TMDB's own fields and counts.",
+    "today": "Today's reference",
+    "todayBody": "Computed on {date} from TMDB's counts: {count} eligible films, mean rating C = {mean}.",
+    "rules": {
+      "eligibility": {
+        "title": "Who competes",
+        "body": "A film gets a score only with at least 100 votes on TMDB, a release date, and not flagged adult or video. Below that, an average is noise — the film still has a full page, out of competition."
+      },
+      "score": {
+        "title": "The score",
+        "body": "{quality} audience rating corrected by a Bayesian prior (few votes pull toward C), {engagement} engagement (how many voted, as a percentile), {momentum} momentum (attention today, as a percentile). The weights add up to 100%.",
+        "bodyWithoutWeights": "Audience rating corrected by a Bayesian prior (few votes pull toward C), engagement (how many voted, as a percentile) and momentum (attention today, as a percentile), weighted and summed. The weights appear here when TMDB answers."
+      },
+      "reference": {
+        "title": "The reference, without a database",
+        "body": "Percentiles need the whole distribution. Instead of copying TMDB, Filmetriks asks TMDB about 110 counting questions a day — how many eligible films have at least so many votes, so high a rating — and draws the distributions from the answers. TMDB caps any total at 20,001, so big counts are rebuilt from release-date slices."
+      },
+      "provisional": {
+        "title": "Recent releases",
+        "body": "Released in the last 45 days with fewer than 500 votes: the score is shown with a warning that it will still move. Recency never adds points."
+      },
+      "similarity": {
+        "title": "Similarity, with reasons",
+        "body": "Candidates come from TMDB's recommendations and from films sharing keywords; each is then measured on shared keywords (30%), genres (30%), top-5 cast (15%), director (10%), production companies (5%), decade (5%) and rating (5%). The reason shown is exactly what was shared."
+      },
+      "recommendations": {
+        "title": "Recommendations",
+        "body": "With 3 to 5 picks, similarities are summed — a film that is a good neighbour of several picks beats one that is a great neighbour of only one. No account, no history: the picks live only in the page address."
+      }
+    },
+    "notMade": {
+      "title": "What Filmetriks doesn't do",
+      "body": "No critic score (TMDB has none), no history of past popularity (TMDB keeps none and nothing is stored here), no accounts. Leaving these out is a decision, written down with its reason."
+    },
+    "example": "See it applied to {title}",
+    "formulas": "The formulas",
+    "formulaScore": "Filmetriks Score",
+    "formulaQuality": "Corrected audience rating",
+    "formulaLegend": "R = the film's TMDB average · v = the film's votes · m = {m} votes · C = the mean of every eligible film · E and M = percentiles among eligible films, from 0 to 1.",
+    "decisions": "Decisions on record",
+    "decisionsBody": "Every choice — and every rejected idea, like a database, critic scores or accounts — is documented with its reason in the repository ADRs."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "filmetriks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Data-driven movie discovery and analytics",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm --filter shared build && pnpm --parallel --filter \"./apps/*\" build",
+    "lint": "pnpm --recursive lint",
+    "test": "pnpm --recursive test",
+    "typecheck": "pnpm --recursive typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.8.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.67.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "multer@2.2.0": "2.4.0",
+      "proxy-addr@2.0.7": "2.0.8",
+      "qs@6.15.3": "6.16.0",
+      "source-map-js@1.2.1": "1.2.2"
+    }
+  }
+}

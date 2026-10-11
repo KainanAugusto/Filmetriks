@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // NestJS relies on legacy decorators plus runtime metadata emission.
+    // This is also why the repo pins TypeScript 5.9 rather than 7 — see
+    // docs/09-CONVENCOES.md.
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "baseUrl": "./",
+    "declaration": false,
+    "declarationMap": false,
+    // Must live inside outDir. Nest's `deleteOutDir` wipes dist/ but would
+    // leave a buildinfo file outside it, so tsc would consider the build
+    // up to date and emit nothing — producing a dist/ with no main.js.
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    // Prisma's generated client is emitted into src/generated and is not
+    // hand-written code — do not typecheck it.
+    "strictPropertyInitialization": false
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "src/generated", "**/*.spec.ts"]
+}
