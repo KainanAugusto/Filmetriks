@@ -4,7 +4,7 @@ O aplicativo está disponível em `https://kainan.site/portfolio/filmetriks/`, n
 
 ## Build e publicação
 
-Execute `bash deploy/deploy.sh TAG` na estação de trabalho com Docker iniciado. As imagens `linux/amd64` são construídas localmente, enviadas por SSH e carregadas no servidor. Não faça builds na EC2 de 1 GB. O runtime da web usa o output standalone do Next; a API leva somente dependências de produção.
+Execute `bash deploy/deploy.sh TAG` na estação de trabalho com Docker iniciado. As imagens `linux/amd64` são construídas localmente, enviadas por SSH e carregadas no servidor. Não faça builds na EC2 compartilhada de 2 GB. O runtime da web usa o output standalone do Next; a API leva somente dependências de produção.
 
 O prefixo é definido no build por `NEXT_PUBLIC_BASE_PATH`; a URL do cliente por `NEXT_PUBLIC_API_URL`. `SITE_URL` define as URLs canônicas e o sitemap. `API_URL=http://api:3001` é resolvida somente dentro da rede Docker. O Compose de desenvolvimento mantém URLs locais.
 
@@ -16,7 +16,7 @@ O matcher do `proxy.ts` inclui explicitamente `/`: com `basePath`, o padrão gen
 
 Os dois serviços usam usuário sem privilégios, filesystem somente leitura, limites de memória de 192 MB, heap de 128 MB, logs rotativos e reinício automático. A API limita as chamadas ao TMDB a 10/s e concorrência 5. O Nginx limita visitantes da API a 5 requisições/s com rajada 15; requisições acima disso recebem 429. Não há banco nem migração.
 
-Na EC2 compartilhada, `TMDB_WARMUP_ENABLED=false` impede a carga em lote do boot e dos jobs diários; as rotas carregam seus dados sob demanda. `CACHE_MAX_ENTRIES=500` limita o cache da API. Os healthchecks usam o `wget` do Alpine a cada 60 s, sem abrir outro processo Node: API em `/health/live`, web no arquivo estático `/portfolio/filmetriks/health.txt`. A web pode subir antes de existir referência, e uma indisponibilidade externa recebe o estado de erro próprio da aplicação.
+Na EC2 compartilhada, `TMDB_WARMUP_ENABLED=false` impede o aquecimento das análises em lote. `TMDB_REFERENCE_WARMUP_ENABLED=true` prepara apenas a referência (~110 chamadas), em segundo plano após abrir HTTP e diariamente às 08:30 UTC; isso reduz a espera do primeiro visitante após restart. `CACHE_MAX_ENTRIES=500` limita o cache da API. Os healthchecks usam o `wget` do Alpine a cada 60 s, sem abrir outro processo Node: API em `/health/live`, web no arquivo estático `/portfolio/filmetriks/health.txt`. A web pode subir antes de existir referência, e uma indisponibilidade externa recebe o estado de erro próprio da aplicação.
 
 ## Validação e rollback
 

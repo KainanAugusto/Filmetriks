@@ -159,4 +159,4 @@ Erros seguem RFC 7807:
 
 `docker compose up` sobe dois serviços: `api` (healthcheck em `/health/live`) e `web` (sobe depois que a `api` responde). Nenhum healthcheck consulta dado externo nem renderiza SSR. Sem banco, sem worker, sem fila.
 
-Os dois jobs são `@Cron` dentro do processo da API, com `timeZone: 'UTC'` declarado: referência às 08:30 UTC e séries globais às 08:45 UTC. Eles e o aquecimento no boot só executam com `TMDB_WARMUP_ENABLED=true`; o padrão usa as leituras sob demanda e evita trabalho em lote ao reiniciar a EC2 compartilhada. Detalhes em [`05-SINCRONIZACAO-TMDB.md`](05-SINCRONIZACAO-TMDB.md).
+Os dois jobs são `@Cron` dentro do processo da API, com `timeZone: 'UTC'` declarado: referência às 08:30 UTC e séries globais às 08:45 UTC. O aquecimento completo exige `TMDB_WARMUP_ENABLED=true`. `TMDB_REFERENCE_WARMUP_ENABLED=true` habilita somente a referência no boot (após abrir HTTP) e às 08:30 UTC, como na EC2 compartilhada; as séries seguem sob demanda. Detalhes em [`05-SINCRONIZACAO-TMDB.md`](05-SINCRONIZACAO-TMDB.md).

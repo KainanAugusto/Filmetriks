@@ -34,15 +34,17 @@ async function bootstrap(): Promise<void> {
 
   new Logger('Bootstrap').log(`API listening on http://localhost:${port}`);
 
-  // Bulk warming is opt-in: a shared small host must boot without issuing
-  // more than a thousand requests and queuing work for unused analytics.
-  // Data routes retain their existing on-demand, coalesced cache loaders.
-  if (process.env.TMDB_WARMUP_ENABLED === 'true') {
+  // Prime only the small reference on a shared host, after HTTP is listening.
+  // The thousand-request analytics warmup remains a separate opt-in.
+  const warmAnalytics = process.env.TMDB_WARMUP_ENABLED === 'true';
+  if (warmAnalytics || process.env.TMDB_REFERENCE_WARMUP_ENABLED === 'true') {
     void app
       .get(ReferenceService)
       .get()
       .catch(() => undefined)
-      .finally(() => void app.get(AnalyticsService).warmGlobalCounts());
+      .finally(() => {
+        if (warmAnalytics) void app.get(AnalyticsService).warmGlobalCounts();
+      });
   }
 }
 

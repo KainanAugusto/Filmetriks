@@ -112,7 +112,7 @@ pnpm lint && pnpm typecheck && pnpm test
 docker compose up --build           # api + web; não há banco
 ```
 
-No boot a API não faz chamadas externas. Referência e séries são calculadas sob demanda; `TMDB_WARMUP_ENABLED=true` habilita aquecimento em lote no boot e nos dois jobs diários. Na EC2 compartilhada ele fica desabilitado. Sem chave do TMDB a API sobe, mas toda rota de dado responde `503 tmdb-unavailable`. Os healthchecks locais não chamam o TMDB.
+Referência e séries são calculadas sob demanda. `TMDB_REFERENCE_WARMUP_ENABLED=true` aquece só a referência em segundo plano após abrir HTTP e às 08:30 UTC; fica habilitado na EC2. `TMDB_WARMUP_ENABLED=true` aquece também as séries; fica desabilitado na EC2 compartilhada. Os dois flags são `false` por padrão. Sem chave do TMDB a API sobe, mas toda rota de dado responde `503 tmdb-unavailable`. Os healthchecks locais não chamam o TMDB.
 
 Sobra da era com banco: o volume Docker `filmetriks_postgres-data` pode ainda existir na máquina. Apagar é decisão do usuário — `docker volume rm filmetriks_postgres-data`. O projeto como era antes da virada está em `.archive/pre-api-only-2026-10-08.tar.gz` (ignorado pelo `.gitignore`; cópia histórica anterior ao primeiro commit).
 

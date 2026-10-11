@@ -103,7 +103,7 @@ Dois `@Cron` dentro do processo da API — sem worker, sem fila. Os dois declara
 | `ReferenceService.refresh` | `@Cron('30 8 * * *', { timeZone: 'UTC' })` (08:30 UTC) | recalcula a referência estatística | loga aviso; a última referência continua servindo |
 | `AnalyticsService.warmGlobalCounts` | `@Cron('45 8 * * *', { timeZone: 'UTC' })` (08:45 UTC) | recalcula as contagens dos 251 países e a série por ano (janela padrão) e grava nas chaves que as rotas leem | loga aviso; as rotas calculam sob demanda |
 
-O aquecimento em lote do boot (`main.ts`) e os dois jobs só executam com `TMDB_WARMUP_ENABLED=true`. O padrão é `false`, para que uma EC2 compartilhada não dispare mais de mil chamadas ao reiniciar. A referência e as séries continuam sendo calculadas e cacheadas sob demanda; chamadas simultâneas da referência compartilham o mesmo cálculo. Uma referência vencida é renovada na próxima leitura. Se o TMDB falha e não existe referência, a rota responde `503 tmdb-unavailable`; a próxima leitura tenta novamente. Com aquecimento habilitado, a referência vem primeiro e as séries depois; 08:30 UTC fica após a atualização diária de popularidade do TMDB.
+`TMDB_WARMUP_ENABLED=true` habilita o aquecimento completo no boot e os dois jobs. `TMDB_REFERENCE_WARMUP_ENABLED=true` habilita somente a referência (~110 chamadas), em segundo plano após HTTP estar disponível e às 08:30 UTC; não aquece as séries analíticas (~1.000 chamadas). Os dois flags são `false` por padrão. A EC2 usa apenas o flag de referência, reduzindo a espera do primeiro visitante sem iniciar as análises em lote. As leituras continuam calculando e cacheando sob demanda; chamadas simultâneas da referência compartilham o cálculo. Se o TMDB falha, a última referência serve; sem nenhuma, a rota responde `503 tmdb-unavailable` e a próxima leitura tenta novamente.
 
 ### O que deixou de existir
 
@@ -141,6 +141,7 @@ Logs que importam: `Reference computed in …s: N=…, C=…, … popularity kno
 | `TMDB_MAX_RPS` | 20 | teto de requests por segundo |
 | `TMDB_CONCURRENCY` | 10 | requests em voo |
 | `TMDB_WARMUP_ENABLED` | `false` | habilita aquecimento em lote no boot e os dois jobs diários |
+| `TMDB_REFERENCE_WARMUP_ENABLED` | `false` | habilita só referência no boot e às 08:30 UTC; EC2 usa `true` |
 | `CACHE_MAX_ENTRIES` | 1.000 | limite LRU positivo, teto 5.000; a EC2 usa 500 |
 | `API_PORT` | 3001 | porta da API |
 | `NODE_ENV` | — | `development` / `production` |

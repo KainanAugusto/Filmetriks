@@ -23,6 +23,7 @@ services:
       TMDB_MAX_RPS: 10
       TMDB_CONCURRENCY: 5
       TMDB_WARMUP_ENABLED: 'false'
+      TMDB_REFERENCE_WARMUP_ENABLED: 'true'
       CACHE_MAX_ENTRIES: 500
     ports: ["127.0.0.1:3041:3001"]
     healthcheck:

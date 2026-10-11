@@ -276,7 +276,7 @@ No mesmo dia, o autor decidiu: sem banco de dados ([ADR 0008](adr/0008-somente-a
 | Deploy no servidor próprio | `docker compose` com `api` + `web` |
 | README com screenshots | pendente |
 
-**Saída:** roda no servidor via Docker Compose (`api` + `web`) · referência e séries se renovam sob demanda; aquecimento 08:30/08:45 UTC opt-in (`TMDB_WARMUP_ENABLED=true`) · `/health/live` responde sem consulta externa; após uso, `/health` com `tmdb: "up"` e `reference` preenchida · atribuições do TMDB e da JustWatch visíveis.
+**Saída:** roda no servidor via Docker Compose (`api` + `web`) · referência preparada no boot e às 08:30 UTC (`TMDB_REFERENCE_WARMUP_ENABLED=true` na EC2), séries sob demanda; aquecimento completo opt-in (`TMDB_WARMUP_ENABLED=true`) · `/health/live` responde sem consulta externa; após aquecimento, `/health` com `tmdb: "up"` e `reference` preenchida · atribuições do TMDB e da JustWatch visíveis.
 
 **Pendências de contrato**, achadas revisando a documentação contra o código (2026-10-08):
 - ~~`/analytics/countries` devolve os países em ordem de código ISO; o gráfico de países com mais filmes em `/analytics` precisa da ordem por contagem vinda da API (regra dura 13).~~ **Corrigido em 2026-10-10:** a API devolve por `movieCount` decrescente e aceita `limit` (1–300); `/analytics` pede `limit=12` e não ordena nada.

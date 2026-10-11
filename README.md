@@ -102,7 +102,7 @@ Or the whole stack in containers:
 docker compose up --build   # api + web
 ```
 
-The API boots without external requests. The day's reference and analytics are computed and cached on demand. Set `TMDB_WARMUP_ENABLED=true` to opt into boot and daily bulk warming on a host with spare capacity. Container healthchecks use lightweight local endpoints; `/health` reports the last observed TMDB result without probing it.
+By default, reference and analytics are computed and cached on demand. The shared EC2 sets `TMDB_REFERENCE_WARMUP_ENABLED=true` to prime only the ~110-request reference in the background after HTTP starts and daily. The separate `TMDB_WARMUP_ENABLED` flag stays false, avoiding ~1,000 analytics requests at boot. Container healthchecks use lightweight local endpoints; `/health` reports the last observed TMDB result without probing it.
 
 ---
 

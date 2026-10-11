@@ -61,7 +61,7 @@ A referência estatística do dia, contra a qual todo score é medido. Construç
 | `popularityKnots` | `{ rank, popularity }[]` | posição 1 = mais popular; popularidade não crescente |
 | `ratingBins` | `{ from, to, count }[]` | elegíveis com `from ≤ vote_average < to` |
 
-Fica no `ReferenceService`, não no LRU: um objeto pequeno, do qual todo score depende, que não pode ser despejado. Calculada e renovada sob demanda, com validade de 24 h; boot e job 08:30 UTC só aquecem com `TMDB_WARMUP_ENABLED=true`. Se a renovação falha, a última continua servindo; se ainda não existe nenhuma e o TMDB falha, `get()` responde `503 tmdb-unavailable` em vez de deixar escapar um 500; `peek()` (usado pelo `/health`) nunca dispara cálculo.
+Fica no `ReferenceService`, não no LRU: um objeto pequeno, do qual todo score depende, que não pode ser despejado. Calculada e renovada sob demanda, com validade de 24 h; boot e job 08:30 UTC aquecem com `TMDB_REFERENCE_WARMUP_ENABLED=true` ou `TMDB_WARMUP_ENABLED=true`. Se a renovação falha, a última continua servindo; se ainda não existe nenhuma e o TMDB falha, `get()` responde `503 tmdb-unavailable` em vez de deixar escapar um 500; `peek()` (usado pelo `/health`) nunca dispara cálculo.
 
 A face pública é o `ReferenceSummary` — `{ computedAt, movieCount, meanVoteAverage, m, weights }`, onde `weights` são os pesos do score (`SCORE_WEIGHTS`), para a tela escrever a fórmula sem redigitá-los —, e cada score carrega `referenceComputedAt`.
 
@@ -94,7 +94,7 @@ A face pública é o `ReferenceSummary` — `{ computedAt, movieCount, meanVoteA
 
 Nomes de país, região e idioma não ficam em cache: são resolvidos a cada resposta no locale pedido.
 
-Restart perde tudo. Referência e séries são reconstruídas sob demanda; com `TMDB_WARMUP_ENABLED=true`, a referência é aquecida no boot e as séries logo depois. O padrão não faz essa carga em lote.
+Restart perde tudo. Referência e séries são reconstruídas sob demanda; a EC2 aquece somente a referência com `TMDB_REFERENCE_WARMUP_ENABLED=true`. O aquecimento completo exige `TMDB_WARMUP_ENABLED=true`; ambos ficam desligados no padrão local.
 
 ---
 

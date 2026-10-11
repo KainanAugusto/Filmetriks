@@ -12,6 +12,7 @@ import { HealthController } from './health.controller';
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 function services(credentials: Record<string, string> = { TMDB_ACCESS_TOKEN: 'test-token' }) {
@@ -64,6 +65,7 @@ describe('passive health and constrained-host warmup', () => {
 
   it('skips scheduled bulk requests when warmup is disabled', async () => {
     vi.stubEnv('TMDB_WARMUP_ENABLED', 'false');
+    vi.stubEnv('TMDB_REFERENCE_WARMUP_ENABLED', 'false');
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     const { reference, analytics } = services();
@@ -71,5 +73,26 @@ describe('passive health and constrained-host warmup', () => {
     await reference.refresh();
     await analytics.warmGlobalCounts();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refreshes the reference without warming analytics in reference-only mode', async () => {
+    vi.stubEnv('TMDB_WARMUP_ENABLED', 'false');
+    vi.stubEnv('TMDB_REFERENCE_WARMUP_ENABLED', 'true');
+    const { reference, analytics, tmdb } = services();
+    const counts = vi.spyOn(tmdb, 'getMovieCount').mockResolvedValue(10);
+    vi.spyOn(tmdb, 'discoverMovies').mockResolvedValue({
+      page: 1, total_pages: 1, total_results: 10, results: [],
+    });
+    const countries = vi.spyOn(tmdb, 'getCountries')
+      .mockRejectedValue(new Error('Analytics must remain disabled'));
+
+    await reference.refresh();
+    expect(reference.peek()?.movieCount).toBe(10);
+    expect(counts).toHaveBeenCalled();
+    const referenceCalls = counts.mock.calls.length;
+
+    await analytics.warmGlobalCounts();
+    expect(countries).not.toHaveBeenCalled();
+    expect(counts).toHaveBeenCalledTimes(referenceCalls);
   });
 });

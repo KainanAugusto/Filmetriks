@@ -2,7 +2,7 @@
 
 **Status:** aceito · 2026-10-08 · supera o [ADR 0001](0001-postgres-substrato-nao-espelho.md)
 
-> **Nota · 2026-10-11:** a decisão permanece sem banco. Para a EC2 compartilhada, o cache passou a 500 entradas (padrão geral 1.000, teto configurável 5.000) e o aquecimento em lote do boot/jobs ficou opt-in (`TMDB_WARMUP_ENABLED=true`). No padrão, referência e séries são reconstruídas sob demanda. O restante deste ADR registra a decisão original.
+> **Nota · 2026-10-11:** a decisão permanece sem banco. Para a EC2 compartilhada, o cache passou a 500 entradas (padrão geral 1.000, teto configurável 5.000) e o aquecimento completo ficou opt-in (`TMDB_WARMUP_ENABLED=true`). A EC2 usa somente `TMDB_REFERENCE_WARMUP_ENABLED=true` para preparar a referência após abrir HTTP e às 08:30 UTC; séries seguem sob demanda. O restante deste ADR registra a decisão original.
 
 ## Contexto
 
