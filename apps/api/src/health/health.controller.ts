@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Header } from '@nestjs/common';
 import type { HealthResponse } from 'shared';
 
 import { ReferenceService } from '../reference/reference.service';
@@ -17,17 +17,22 @@ export class HealthController {
     private readonly reference: ReferenceService,
   ) {}
 
+  /** Container readiness: the HTTP process can serve requests, without upstream I/O. */
+  @Get('live')
+  @Header('Cache-Control', 'no-store')
+  live(): { status: 'ok' } {
+    return { status: 'ok' };
+  }
+
   @Get()
-  async check(): Promise<HealthResponse> {
-    const tmdbUp = await this.tmdb
-      .getGenres('en-US')
-      .then(() => true)
-      .catch(() => false);
+  @Header('Cache-Control', 'no-store')
+  check(): HealthResponse {
+    const tmdb = this.tmdb.peekStatus();
     const ref = this.reference.peek();
 
     return {
-      status: tmdbUp ? 'ok' : 'degraded',
-      tmdb: tmdbUp ? 'up' : 'down',
+      status: tmdb === 'up' ? 'ok' : 'degraded',
+      tmdb,
       reference: ref ? { computedAt: ref.computedAt, movieCount: ref.movieCount } : null,
     };
   }

@@ -48,7 +48,7 @@ Average rating alone answers none of them. A movie with 3 votes averaging 10.0 o
 
 The interesting part isn't the catalog — it's the layer on top of it.
 
-**No database.** Everything is read live from the TMDB API, always through the project's own NestJS API (the TMDB key never reaches the browser), cached in a bounded in-memory LRU of 5,000 entries. There is no ETL to run, no migration to apply, nothing to back up. An earlier version kept a curated Postgres corpus of 23,468 movies; it worked, and it was removed on purpose. → [ADR 0008](docs/adr/0008-somente-api-sem-banco.md)
+**No database.** Everything is read live from the TMDB API, always through the project's own NestJS API (the TMDB key never reaches the browser), cached in a bounded in-memory LRU of 1,000 entries by default (500 on the shared EC2, configurable up to 5,000). There is no ETL to run, no migration to apply, nothing to back up. An earlier version kept a curated Postgres corpus of 23,468 movies; it worked, and it was removed on purpose. → [ADR 0008](docs/adr/0008-somente-api-sem-banco.md)
 
 **A reference distribution rebuilt from counts.** Percentiles and a Bayesian prior need the *distribution* of eligible movies, not the rows. TMDB's `/discover` returns exact counts, so ~110 requests a day rebuild it: `count(vote_count ≥ t)` at 31 thresholds, `count(vote_average ≥ x)` at 33 rating edges, and popularity at known ranks from sorted pages. Validated against the database before it was dropped: the reconstructed mean `C` is 6.474 against an exact 6.4769, and *Interstellar* scores 91.64 both ways. → [Business rules](docs/02-REGRAS-DE-NEGOCIO.md)
 
@@ -102,7 +102,7 @@ Or the whole stack in containers:
 docker compose up --build   # api + web
 ```
 
-On boot the API computes the day's reference (~110 TMDB requests, a few seconds) and then warms the global count series.
+The API boots without external requests. The day's reference and analytics are computed and cached on demand. Set `TMDB_WARMUP_ENABLED=true` to opt into boot and daily bulk warming on a host with spare capacity. Container healthchecks use lightweight local endpoints; `/health` reports the last observed TMDB result without probing it.
 
 ---
 

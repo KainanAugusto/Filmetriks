@@ -16,7 +16,7 @@ Estas regras não são preferências. Violar qualquer uma delas é bug, não esc
 2. **O Filmetriks Score só muda por [`docs/02-REGRAS-DE-NEGOCIO.md`](docs/02-REGRAS-DE-NEGOCIO.md).** Pesos, fórmulas, limiares e a construção da referência estatística vivem naquele documento. Mudou o cálculo no código sem atualizar o doc? Errado. Mudou o doc sem atualizar o código? Também errado.
 3. **Documentação em PT-BR. Código em inglês.** Identificadores, comentários de código, mensagens de commit, chaves de cache e de i18n: inglês. Tudo dentro de `docs/`: português.
 4. **Não existe autenticação neste projeto.** Sem login, sem sessão, sem conta, sem guard. Recomendações são stateless. Ver [ADR 0003](docs/adr/0003-sem-autenticacao.md).
-5. **Não existe Redis neste projeto.** Cache é in-memory no NestJS (LRU limitado a 5.000 entradas) + `Cache-Control` + `revalidate` do Next. Ver [ADR 0002](docs/adr/0002-sem-redis-no-mvp.md).
+5. **Não existe Redis neste projeto.** Cache é in-memory no NestJS (LRU configurável: padrão 1.000 entradas, EC2 500, teto 5.000) + `Cache-Control` + `revalidate` do Next. Ver [ADR 0002](docs/adr/0002-sem-redis-no-mvp.md).
 6. **Nenhum dado exibido pode ser fabricado.** O TMDB não tem nota de crítica nem nota de audiência separada. Não invente eixo, não rotule voto de usuário como crítica, não preencha campo vazio com estimativa. Ver [ADR 0004](docs/adr/0004-sem-nota-de-critica.md).
 7. **A atribuição do TMDB é obrigatória e não pode ser removida.** Texto exato: *"This product uses the TMDB API but is not endorsed or certified by TMDB."* Fica no rodapé da aplicação e no README. Onde aparecer "onde assistir", a fonte JustWatch também é atribuída.
 8. **Não existe banco de dados.** Sem Postgres, ORM, migration, job de sincronização, snapshot ou cópia do catálogo em disco. Toda leitura é chamada ao TMDB feita pela API própria; em memória ficam só a referência estatística do dia e o cache LRU. Ver [ADR 0008](docs/adr/0008-somente-api-sem-banco.md).
@@ -112,7 +112,7 @@ pnpm lint && pnpm typecheck && pnpm test
 docker compose up --build           # api + web; não há banco
 ```
 
-No boot, a API calcula a referência do dia (~110 requests ao TMDB; 6,5 s medidos) e depois aquece as séries globais (~1.000 requests). Sem chave do TMDB a API sobe, mas toda rota de dado responde `503 tmdb-unavailable`.
+No boot a API não faz chamadas externas. Referência e séries são calculadas sob demanda; `TMDB_WARMUP_ENABLED=true` habilita aquecimento em lote no boot e nos dois jobs diários. Na EC2 compartilhada ele fica desabilitado. Sem chave do TMDB a API sobe, mas toda rota de dado responde `503 tmdb-unavailable`. Os healthchecks locais não chamam o TMDB.
 
 Sobra da era com banco: o volume Docker `filmetriks_postgres-data` pode ainda existir na máquina. Apagar é decisão do usuário — `docker volume rm filmetriks_postgres-data`. O projeto como era antes da virada está em `.archive/pre-api-only-2026-10-08.tar.gz` (ignorado pelo `.gitignore`; cópia histórica anterior ao primeiro commit).
 

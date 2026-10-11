@@ -78,15 +78,15 @@ Evidência (2026-10-08): sem filtro, `with_origin_country=US`, `BR` e `JP`, todo
 
 | O quê | Requests | Quando |
 |---|---|---|
-| Referência estatística | ~110 | boot + todo dia às 08:30 UTC |
-| Séries globais (251 países + anos de 1950 até o corrente) | ~1.000 | boot + todo dia às 08:45 UTC |
+| Referência estatística | ~110 | sob demanda; boot + 08:30 UTC com aquecimento habilitado |
+| Séries globais (251 países + anos de 1950 até o corrente) | ~1.000 | sob demanda; boot + 08:45 UTC com aquecimento habilitado |
 | Registro de um filme | 1 | por filme, a cada 6 h |
 | Similares de um filme | 2 listas + até 30 registros (cacheados) | por filme, a cada 24 h |
 | Extras de um filme | 1, mais 1 se faltar review no locale | por filme e locale, a cada 6 h |
 | Pessoa | 2 (pessoa com créditos + gêneros) | por pessoa e locale, a cada 1 h |
 | Análise por gênero | ~40 contagens, mais fatias | por combinação de filtros, a cada 24 h |
 | *Seleção oficial* | 8 páginas | por locale, a cada 24 h |
-| `/health` | 1 | por chamada, sem cache |
+| `/health` e `/health/live` | 0 | diagnóstico passivo e disponibilidade HTTP |
 
 ## Cache
 
@@ -103,7 +103,7 @@ Dois `@Cron` dentro do processo da API — sem worker, sem fila. Os dois declara
 | `ReferenceService.refresh` | `@Cron('30 8 * * *', { timeZone: 'UTC' })` (08:30 UTC) | recalcula a referência estatística | loga aviso; a última referência continua servindo |
 | `AnalyticsService.warmGlobalCounts` | `@Cron('45 8 * * *', { timeZone: 'UTC' })` (08:45 UTC) | recalcula as contagens dos 251 países e a série por ano (janela padrão) e grava nas chaves que as rotas leem | loga aviso; as rotas calculam sob demanda |
 
-No boot (`main.ts`), sem esperar o primeiro visitante: a referência primeiro, o aquecimento das séries logo depois. Se a referência falha no boot e nenhuma existe ainda, toda rota que pontua responde `503 tmdb-unavailable` (não um 500 cru) até o próximo cálculo dar certo — a próxima requisição tenta de novo. As 08:30 UTC ficam depois da atualização diária de popularidade do TMDB, cujos arquivos de export ficam prontos às 08:00 UTC segundo a documentação dele.
+O aquecimento em lote do boot (`main.ts`) e os dois jobs só executam com `TMDB_WARMUP_ENABLED=true`. O padrão é `false`, para que uma EC2 compartilhada não dispare mais de mil chamadas ao reiniciar. A referência e as séries continuam sendo calculadas e cacheadas sob demanda; chamadas simultâneas da referência compartilham o mesmo cálculo. Uma referência vencida é renovada na próxima leitura. Se o TMDB falha e não existe referência, a rota responde `503 tmdb-unavailable`; a próxima leitura tenta novamente. Com aquecimento habilitado, a referência vem primeiro e as séries depois; 08:30 UTC fica após a atualização diária de popularidade do TMDB.
 
 ### O que deixou de existir
 
@@ -122,8 +122,9 @@ Logs que importam: `Reference computed in …s: N=…, C=…, … popularity kno
 
 | Sintoma | Causa provável |
 |---|---|
-| `/health` com `tmdb: down` | chave ausente ou inválida, ou TMDB fora |
-| `/health` com `reference: null` | a primeira referência ainda não terminou, ou falhou no boot — enquanto isso, as rotas que pontuam respondem `503 tmdb-unavailable` |
+| `/health` com `tmdb: down` | chave ausente, ou a última leitura falhou por autenticação/rede/indisponibilidade |
+| `/health` com `tmdb: unknown` | processo recém-iniciado, nenhuma leitura de dado ainda |
+| `/health` com `reference: null` | a primeira leitura que pontua ainda não calculou a referência, ou seu cálculo falhou |
 | `C` fora de 6,0–7,0 | o filtro de elegibilidade não está sendo aplicado — Regra 4 quebrada |
 | `N` caindo de um dia para o outro | filtro mudou, ou uma contagem escapou do `DiscoverCounter` |
 | Alguma contagem exatamente 20.001 | alguém leu `total_results` sem passar pelo `DiscoverCounter` |
@@ -139,6 +140,8 @@ Logs que importam: `Reference computed in …s: N=…, C=…, … popularity kno
 | `TMDB_API_KEY` | — | v3, alternativa ao token |
 | `TMDB_MAX_RPS` | 20 | teto de requests por segundo |
 | `TMDB_CONCURRENCY` | 10 | requests em voo |
+| `TMDB_WARMUP_ENABLED` | `false` | habilita aquecimento em lote no boot e os dois jobs diários |
+| `CACHE_MAX_ENTRIES` | 1.000 | limite LRU positivo, teto 5.000; a EC2 usa 500 |
 | `API_PORT` | 3001 | porta da API |
 | `NODE_ENV` | — | `development` / `production` |
 | `WEB_ORIGIN` | `http://localhost:3000` | origem liberada no CORS da API (`apps/api/src/main.ts`) — o browser chama a API na busca, no painel do mapa e na troca de região; no `.env.example` e no `docker-compose.yml` |

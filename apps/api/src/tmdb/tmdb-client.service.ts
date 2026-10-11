@@ -126,6 +126,7 @@ export class TmdbClientService {
   private readonly logger = new Logger(TmdbClientService.name);
   private readonly limit: pLimit.Limit;
   private readonly rateGate: RateGate;
+  private upstreamStatus: 'up' | 'down' | 'unknown' = 'unknown';
 
   constructor(private readonly config: ConfigService) {
     const concurrency = Number(this.config.get('TMDB_CONCURRENCY') ?? 10);
@@ -310,8 +311,28 @@ export class TmdbClientService {
     return tmdbGenreListResponseSchema.parse(data);
   }
 
+  /** Passive diagnostic: never generates a TMDB request or enters its rate queue. */
+  peekStatus(): 'up' | 'down' | 'unknown' {
+    if (!this.config.get('TMDB_ACCESS_TOKEN') && !this.config.get('TMDB_API_KEY')) {
+      return 'down';
+    }
+    return this.upstreamStatus;
+  }
+
   private request(path: string, query: Record<string, string>): Promise<unknown> {
-    return this.limit(() => this.requestWithRetry(path, query));
+    return this.limit(() => this.requestWithRetry(path, query)).then(
+      (data) => {
+        this.upstreamStatus = 'up';
+        return data;
+      },
+      (error: unknown) => {
+        // A missing movie is a valid answer, rather than an upstream outage.
+        this.upstreamStatus = error instanceof TmdbHttpError && error.status === 404
+          ? 'up'
+          : 'down';
+        throw error;
+      },
+    );
   }
 
   private buildUrl(path: string, query: Record<string, string>): URL {

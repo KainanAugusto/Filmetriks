@@ -54,10 +54,12 @@ describe('TmdbClientService requests', () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('not found', { status: 404 }));
     vi.stubGlobal('fetch', fetchMock);
 
-    const error = await client().getMovieDetails(999).catch((value: unknown) => value);
+    const tmdb = client();
+    const error = await tmdb.getMovieDetails(999).catch((value: unknown) => value);
 
     expect(error).toBeInstanceOf(TmdbHttpError);
     expect(error).toMatchObject({ status: 404 });
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(tmdb.peekStatus()).toBe('up');
   });
 });

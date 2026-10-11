@@ -311,11 +311,12 @@ export class AnalyticsService {
 
   /**
    * Keeps the costly series warm so no visitor waits on them: once at API
-   * start (main.ts) and daily, writing straight into the keys their readers
-   * use. The reference itself is warmed by ReferenceService.
+   * start (main.ts) and daily when TMDB_WARMUP_ENABLED=true, writing straight
+   * into the keys their readers use. Otherwise readers load on demand.
    */
   @Cron('45 8 * * *', { timeZone: 'UTC' })
   async warmGlobalCounts(): Promise<void> {
+    if (process.env.TMDB_WARMUP_ENABLED !== 'true') return;
     try {
       const toYear = new Date().getUTCFullYear();
       const [countries, releases] = await Promise.all([

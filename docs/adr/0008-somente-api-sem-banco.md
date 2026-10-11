@@ -2,6 +2,8 @@
 
 **Status:** aceito · 2026-10-08 · supera o [ADR 0001](0001-postgres-substrato-nao-espelho.md)
 
+> **Nota · 2026-10-11:** a decisão permanece sem banco. Para a EC2 compartilhada, o cache passou a 500 entradas (padrão geral 1.000, teto configurável 5.000) e o aquecimento em lote do boot/jobs ficou opt-in (`TMDB_WARMUP_ENABLED=true`). No padrão, referência e séries são reconstruídas sob demanda. O restante deste ADR registra a decisão original.
+
 ## Contexto
 
 O [ADR 0001](0001-postgres-substrato-nao-espelho.md) pôs um Postgres no centro do projeto como substrato estatístico: um corpus de filmes com `vote_count >= 100`, mantido por jobs de sincronização, porque cinco coisas "só existem com banco" — percentil, prior bayesiano, similaridade própria, histórico e agregação cruzada.

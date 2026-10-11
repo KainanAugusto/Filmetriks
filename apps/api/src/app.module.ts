@@ -2,7 +2,7 @@ import { join } from 'node:path';
 
 import { CacheModule } from '@nestjs/cache-manager';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 
 import { AnalyticsModule } from './analytics/analytics.module';
@@ -26,7 +26,7 @@ const ROOT_ENV = join(__dirname, '../../../.env');
  * the cache exists only to respect TMDB's rate limit, and is bounded so it
  * can never grow into a copy of the catalogue.
  */
-const CACHE_MAX_ENTRIES = 5_000;
+const CACHE_MAX_ENTRIES = 1_000;
 
 /**
  * Module per resource, not per layer — see docs/09-CONVENCOES.md.
@@ -35,7 +35,17 @@ const CACHE_MAX_ENTRIES = 5_000;
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, envFilePath: [ROOT_ENV] }),
-    CacheModule.register({ isGlobal: true, stores: [inMemoryKeyv(CACHE_MAX_ENTRIES)] }),
+    CacheModule.registerAsync({
+      isGlobal: true,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => {
+        const requested = Number(config.get('CACHE_MAX_ENTRIES') ?? CACHE_MAX_ENTRIES);
+        const maxEntries = Number.isSafeInteger(requested) && requested > 0
+          ? Math.min(requested, 5_000)
+          : CACHE_MAX_ENTRIES;
+        return { stores: [inMemoryKeyv(maxEntries)] };
+      },
+    }),
     ScheduleModule.forRoot(),
     ReferenceModule,
     GenresModule,

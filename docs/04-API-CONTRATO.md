@@ -31,6 +31,7 @@ Não há banco ([ADR 0008](adr/0008-somente-api-sem-banco.md)): toda rota lê o 
 | `GET /analytics/countries/:code` | `max-age=3600` | 24 h |
 | `GET /genres` | `max-age=86400` | 24 h |
 | `GET /health` | — | — |
+| `GET /health/live` | — | — |
 
 Todo `Cache-Control` é `public`, com `max-age` nunca maior que o TTL do servidor. Chaves e TTLs em [`03-MODELO-DE-DADOS.md`](03-MODELO-DE-DADOS.md#cache--o-que-fica-em-memória-e-por-quanto-tempo).
 
@@ -405,7 +406,7 @@ Contagem real de filmes do TMDB por ano de lançamento, e as décadas já somada
   decades: Array<{ decade, movieCount, partial }> }  // partial: cortada pela janela ou ainda em curso
 ```
 
-`toYear < fromYear` → `400 validation-failed`. A janela padrão é aquecida no boot e todo dia às 08:45. Medido em 2026-10-08: 2023 = 49.708 · 2024 = 54.089 · 2025 = 54.905 · 2026 (parcial) = 38.815 · década de 2010 = 267.435.
+`toYear < fromYear` → `400 validation-failed`. A janela padrão é aquecida no boot e todo dia às 08:45 somente com `TMDB_WARMUP_ENABLED=true`; caso contrário, a própria leitura calcula e cacheia a série. Medido em 2026-10-08: 2023 = 49.708 · 2024 = 54.089 · 2025 = 54.905 · 2026 (parcial) = 38.815 · década de 2010 = 267.435.
 
 ### `GET /analytics/countries`
 
@@ -462,11 +463,15 @@ Array<{ id, name }>
 
 ```ts
 { status: 'ok' | 'degraded',
-  tmdb: 'up' | 'down',                                     // uma request real ao TMDB a cada chamada
+  tmdb: 'up' | 'down' | 'unknown',                         // resultado observado na última chamada de dado
   reference: { computedAt: Date, movieCount } | null }     // null até a primeira referência ficar pronta
 ```
 
-Não há banco para checar: o que pode cair é o TMDB, e o que pode envelhecer é a referência. Ler `reference` nunca dispara o cálculo. `status: 'degraded'` quando o TMDB não responde; o HTTP é 200 nos dois casos.
+Diagnóstico passivo: nenhuma chamada ao TMDB nem cálculo de referência. `unknown` indica que ainda não houve leitura de dado; falta de credencial, falha de rede ou de autenticação indica `down`; resposta válida ou 404 de um ID inexistente indica `up`. O estado descreve a última leitura observada, sem prometer disponibilidade em tempo real. `status: 'degraded'` quando o estado é `down` ou `unknown`; o HTTP é sempre 200 e `Cache-Control: no-store`.
+
+## `GET /health/live`
+
+Retorna HTTP 200, `{ status: 'ok' }` e `Cache-Control: no-store` quando o processo consegue atender HTTP. É usado pelo healthcheck Docker, sem depender do TMDB nem da referência. A disponibilidade dos dados continua sendo verificada pelas rotas de negócio e pelo diagnóstico acima.
 
 ---
 

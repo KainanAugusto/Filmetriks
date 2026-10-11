@@ -84,6 +84,7 @@ export class ReferenceService {
   /** Daily, after TMDB's own daily popularity update. */
   @Cron('30 8 * * *', { timeZone: 'UTC' })
   async refresh(): Promise<void> {
+    if (process.env.TMDB_WARMUP_ENABLED !== 'true') return;
     try {
       await this.recompute();
     } catch (error) {

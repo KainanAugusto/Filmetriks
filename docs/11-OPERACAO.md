@@ -16,9 +16,11 @@ O matcher do `proxy.ts` inclui explicitamente `/`: com `basePath`, o padrão gen
 
 Os dois serviços usam usuário sem privilégios, filesystem somente leitura, limites de memória de 192 MB, heap de 128 MB, logs rotativos e reinício automático. A API limita as chamadas ao TMDB a 10/s e concorrência 5. O Nginx limita visitantes da API a 5 requisições/s com rajada 15; requisições acima disso recebem 429. Não há banco nem migração.
 
+Na EC2 compartilhada, `TMDB_WARMUP_ENABLED=false` impede a carga em lote do boot e dos jobs diários; as rotas carregam seus dados sob demanda. `CACHE_MAX_ENTRIES=500` limita o cache da API. Os healthchecks usam o `wget` do Alpine a cada 60 s, sem abrir outro processo Node: API em `/health/live`, web no arquivo estático `/portfolio/filmetriks/health.txt`. A web pode subir antes de existir referência, e uma indisponibilidade externa recebe o estado de erro próprio da aplicação.
+
 ## Validação e rollback
 
-Antes do deploy: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, revisão dos arquivos staged e verificação de segredos. Depois: healthcheck com `status=ok`, TMDB `up` e referência preenchida; home, filme, score, pessoa, seleção, comparação, analytics e mapa em PT/EN; busca, troca de região, trailer, tema, teclado e largura mobile.
+Antes do deploy: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, revisão dos arquivos staged e verificação de segredos. Depois: healthchecks locais HTTP 200; home, filme, score, pessoa, seleção, comparação, analytics e mapa em PT/EN; busca, troca de região, trailer, tema, teclado e largura mobile. Após uma leitura real que calcula score, o diagnóstico `/health` deve informar TMDB `up` e referência preenchida; no boot pode informar `unknown` e referência `null` sem impedir a inicialização.
 
 O instalador aguarda os healthchecks antes de atualizar Nginx e restaura as referências anteriores de imagem quando uma atualização falha. `nginx -t` precede qualquer reload. Antes de alterar Nginx, os quatro arquivos envolvidos são guardados em `config-backups/TAG.SUFIXO`: rotas do portfólio, limite global da API e os dois snippets do Filmetriks. Cada tentativa cria um diretório próprio, preservando backups anteriores.
 

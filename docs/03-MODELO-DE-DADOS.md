@@ -4,7 +4,7 @@ Desde o [ADR 0008](adr/0008-somente-api-sem-banco.md), nada é persistido. Não 
 
 Fonte de verdade executável: as interfaces em [`apps/api/src/movies/movie-record.ts`](../apps/api/src/movies/movie-record.ts) e [`apps/api/src/reference/reference.math.ts`](../apps/api/src/reference/reference.math.ts). Este documento e elas não podem divergir.
 
-Princípio: **o cache existe para respeitar o rate limit do TMDB, não para guardar dado.** Ele é limitado (5.000 entradas), tem TTL curto e nunca guarda o payload cru — não tem como crescer até virar uma cópia do catálogo.
+Princípio: **o cache existe para respeitar o rate limit do TMDB, não para guardar dado.** Ele é limitado (padrão 1.000 entradas, EC2 500, teto configurável 5.000), tem TTL curto e nunca guarda o payload cru — não tem como crescer até virar uma cópia do catálogo.
 
 ---
 
@@ -61,7 +61,7 @@ A referência estatística do dia, contra a qual todo score é medido. Construç
 | `popularityKnots` | `{ rank, popularity }[]` | posição 1 = mais popular; popularidade não crescente |
 | `ratingBins` | `{ from, to, count }[]` | elegíveis com `from ≤ vote_average < to` |
 
-Fica no `ReferenceService`, não no LRU: um objeto pequeno, do qual todo score depende, que não pode ser despejado. Calculada no boot e às 08:30 UTC; vale 24 h; se a renovação falha, a última continua servindo; se ainda não existe nenhuma (boot com o TMDB fora ou sem chave), `get()` responde `503 tmdb-unavailable` em vez de deixar escapar um 500; `peek()` (usado pelo `/health`) nunca dispara cálculo.
+Fica no `ReferenceService`, não no LRU: um objeto pequeno, do qual todo score depende, que não pode ser despejado. Calculada e renovada sob demanda, com validade de 24 h; boot e job 08:30 UTC só aquecem com `TMDB_WARMUP_ENABLED=true`. Se a renovação falha, a última continua servindo; se ainda não existe nenhuma e o TMDB falha, `get()` responde `503 tmdb-unavailable` em vez de deixar escapar um 500; `peek()` (usado pelo `/health`) nunca dispara cálculo.
 
 A face pública é o `ReferenceSummary` — `{ computedAt, movieCount, meanVoteAverage, m, weights }`, onde `weights` são os pesos do score (`SCORE_WEIGHTS`), para a tela escrever a fórmula sem redigitá-los —, e cada score carrega `referenceComputedAt`.
 
@@ -69,7 +69,7 @@ A face pública é o `ReferenceSummary` — `{ computedAt, movieCount, meanVoteA
 
 ## Cache — o que fica em memória e por quanto tempo
 
-`CacheModule` do NestJS sobre Keyv, com store `BoundedLruStore` (`apps/api/src/common/bounded-lru-store.ts`): teto de 5.000 entradas, despejo do menos usado recentemente, valores guardados como objetos — serialização desligada, senão o Keyv transformaria `Date` em string.
+`CacheModule` do NestJS sobre Keyv, com store `BoundedLruStore` (`apps/api/src/common/bounded-lru-store.ts`): padrão 1.000 entradas, configurável por `CACHE_MAX_ENTRIES` até 5.000 (EC2: 500), despejo do menos usado recentemente, valores guardados como objetos — serialização desligada, senão o Keyv transformaria `Date` em string. O limite é de entradas, não uma garantia de bytes: os limites de container e heap também são necessários.
 
 | Chave | Conteúdo | TTL |
 |---|---|---|
@@ -94,7 +94,7 @@ A face pública é o `ReferenceSummary` — `{ computedAt, movieCount, meanVoteA
 
 Nomes de país, região e idioma não ficam em cache: são resolvidos a cada resposta no locale pedido.
 
-Restart perde tudo. A referência é recalculada no boot (6,5 s medidos em 2026-10-08) e as séries globais são aquecidas logo depois; o resto reaquece sob demanda.
+Restart perde tudo. Referência e séries são reconstruídas sob demanda; com `TMDB_WARMUP_ENABLED=true`, a referência é aquecida no boot e as séries logo depois. O padrão não faz essa carga em lote.
 
 ---
 

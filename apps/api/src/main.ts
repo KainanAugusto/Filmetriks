@@ -34,14 +34,16 @@ async function bootstrap(): Promise<void> {
 
   new Logger('Bootstrap').log(`API listening on http://localhost:${port}`);
 
-  // Fire-and-forget warm-up, right after start instead of on the first
-  // visitor's request (docs/05-SINCRONIZACAO-TMDB.md): the score's daily
-  // reference (~110 TMDB requests) first, then the global count series.
-  void app
-    .get(ReferenceService)
-    .get()
-    .catch(() => undefined)
-    .finally(() => void app.get(AnalyticsService).warmGlobalCounts());
+  // Bulk warming is opt-in: a shared small host must boot without issuing
+  // more than a thousand requests and queuing work for unused analytics.
+  // Data routes retain their existing on-demand, coalesced cache loaders.
+  if (process.env.TMDB_WARMUP_ENABLED === 'true') {
+    void app
+      .get(ReferenceService)
+      .get()
+      .catch(() => undefined)
+      .finally(() => void app.get(AnalyticsService).warmGlobalCounts());
+  }
 }
 
 void bootstrap();

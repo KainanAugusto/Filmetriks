@@ -22,7 +22,7 @@ Somente API: não há banco de dados ([ADR 0008](adr/0008-somente-api-sem-banco.
   │                     (~110 req, 08:30 UTC)│             │
   │ regras puras        score · similaridade │             │
   │                     recomendação         │             │
-  │ cache in-memory     LRU, 5.000 entradas  │             │
+  │ cache in-memory     LRU, 1.000 padrão    │             │
   └────────────────────┬─────────────────────┘             │
                        │ JSON pronto para renderizar       │
                        │ (contratos Zod de packages/shared)│
@@ -133,7 +133,7 @@ A similaridade é o cálculo mais caro: 2 listas do TMDB e até 30 registros. Po
 
 Três camadas, nenhuma delas Redis ([ADR 0002](adr/0002-sem-redis-no-mvp.md)):
 
-1. **`CacheModule` do NestJS**, in-memory, sobre um Keyv com store próprio — `BoundedLruStore`, teto de 5.000 entradas, despejo do menos usado recentemente, serialização desligada (o Keyv serializa em JSON por padrão e transformaria `Date` em string).
+1. **`CacheModule` do NestJS**, in-memory, sobre um Keyv com store próprio — `BoundedLruStore`, padrão 1.000 entradas, EC2 500, teto configurável 5.000, despejo do menos usado recentemente, serialização desligada (o Keyv serializa em JSON por padrão e transformaria `Date` em string).
 2. **`Cache-Control`** em toda rota GET de dado (todas menos `/health`), com `max-age` nunca maior que o TTL do servidor.
 3. **`revalidate`** do Next nas leituras server-side, espelhando o TTL da rota.
 
@@ -157,6 +157,6 @@ Erros seguem RFC 7807:
 
 ## Deploy
 
-`docker compose up` sobe dois serviços: `api` (healthcheck em `/health`) e `web` (sobe depois que a `api` responde). Sem banco, sem worker, sem fila.
+`docker compose up` sobe dois serviços: `api` (healthcheck em `/health/live`) e `web` (sobe depois que a `api` responde). Nenhum healthcheck consulta dado externo nem renderiza SSR. Sem banco, sem worker, sem fila.
 
-Os dois jobs são `@Cron` dentro do processo da API, com `timeZone: 'UTC'` declarado: a referência às 08:30 UTC e o aquecimento das séries globais às 08:45 UTC, em qualquer máquina. No boot, a API dispara os dois na sequência, para nenhum visitante esperar por eles. Detalhes em [`05-SINCRONIZACAO-TMDB.md`](05-SINCRONIZACAO-TMDB.md).
+Os dois jobs são `@Cron` dentro do processo da API, com `timeZone: 'UTC'` declarado: referência às 08:30 UTC e séries globais às 08:45 UTC. Eles e o aquecimento no boot só executam com `TMDB_WARMUP_ENABLED=true`; o padrão usa as leituras sob demanda e evita trabalho em lote ao reiniciar a EC2 compartilhada. Detalhes em [`05-SINCRONIZACAO-TMDB.md`](05-SINCRONIZACAO-TMDB.md).

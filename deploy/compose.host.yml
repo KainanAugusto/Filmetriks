@@ -22,13 +22,15 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       TMDB_MAX_RPS: 10
       TMDB_CONCURRENCY: 5
+      TMDB_WARMUP_ENABLED: 'false'
+      CACHE_MAX_ENTRIES: 500
     ports: ["127.0.0.1:3041:3001"]
     healthcheck:
-      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/health',{signal:AbortSignal.timeout(15000)}).then(r=>r.json()).then(d=>process.exit(d.status==='ok'&&d.reference?0:1)).catch(()=>process.exit(1))"]
-      interval: 30s
-      timeout: 20s
-      retries: 5
-      start_period: 120s
+      test: [CMD, wget, -q, -T, '5', -O, /dev/null, http://127.0.0.1:3001/health/live]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     logging:
       driver: json-file
       options: {max-size: 5m, max-file: '2'}
@@ -58,11 +60,11 @@ services:
       PORT: 3000
     ports: ["127.0.0.1:3040:3000"]
     healthcheck:
-      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/portfolio/filmetriks/method',{signal:AbortSignal.timeout(15000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 30s
-      timeout: 20s
-      retries: 5
-      start_period: 90s
+      test: [CMD, wget, -q, -T, '5', -O, /dev/null, http://127.0.0.1:3000/portfolio/filmetriks/health.txt]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     logging:
       driver: json-file
       options: {max-size: 5m, max-file: '2'}
