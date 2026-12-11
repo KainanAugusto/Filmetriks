@@ -36,6 +36,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # apps import the compiled output of packages/shared
+      - run: pnpm --filter shared build
+
       - run: pnpm lint
 
       - run: pnpm typecheck
