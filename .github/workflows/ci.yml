@@ -18,8 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # Placeholders only: the build and tests never reach TMDB.
-      TMDB_ACCESS_TOKEN: ci-placeholder-token
+      # No TMDB credentials: tests assert behavior without them and the build never calls TMDB.
       API_URL: http://localhost:3001
       NEXT_PUBLIC_API_URL: http://localhost:3001
       SITE_URL: http://localhost:3000
