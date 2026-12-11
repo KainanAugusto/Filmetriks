@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
 
   // Next 16 writes its own AGENTS.md and CLAUDE.md into apps/web on dev
-  // start. This repo's agent instructions live in the root CLAUDE.md and
-  // docs/ — a second, auto-generated set would compete with them.
+  // start. Agent instructions are kept out of version control; the
+  // docs/ are the source of truth.
   agentRules: false,
 
   // `shared` is compiled by its own tsc build, but transpiling it here keeps

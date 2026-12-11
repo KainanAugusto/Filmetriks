@@ -4,7 +4,7 @@ Este documento define **o que cada página faz, de quais dados ela vive e quais 
 
 Regra: um estado listado aqui e não implementado é bug, não pendência de design.
 
-Toda página vive só do que a API própria entrega, pronto para renderizar: o frontend formata e diagrama, nunca soma, conta, ordena ou interpola (regra dura 13 do [`CLAUDE.md`](../CLAUDE.md)).
+Toda página vive só do que a API própria entrega, pronto para renderizar: o frontend formata e diagrama, nunca soma, conta, ordena ou interpola ([ADR 0008](adr/0008-somente-api-sem-banco.md)).
 
 ---
 

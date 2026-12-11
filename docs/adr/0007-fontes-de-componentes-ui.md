@@ -39,7 +39,7 @@ Também havia uma decisão de motor de animação em aberto: Framer Motion foi r
 
 **Three.js / React Three Fiber:** aprovado tecnicamente (versões vetadas em [`10-FRONTEND-UI.md`](../10-FRONTEND-UI.md)), mas **não instalado agora**. Sem página real ainda para justificar o peso, instalar seria especulativo. Entra quando uma página específica — candidatos naturais: Movie Map (Fase 7), constelação de similares (Fase 3) — precisar dele de fato.
 
-**Regra dura, adicionada ao [`CLAUDE.md`](../../CLAUDE.md):** nenhum componente pago é instalado sem autorização explícita do usuário no chat, mesmo que o site de origem seja um dos aprovados. A tag `Free`/`Premium` do próprio site é a fonte da verdade — checar antes de copiar, não depois.
+**Regra dura:** nenhum componente pago é instalado sem autorização explícita do usuário no chat, mesmo que o site de origem seja um dos aprovados. A tag `Free`/`Premium` do próprio site é a fonte da verdade — checar antes de copiar, não depois.
 
 Detalhamento técnico completo (versões, comandos, estrutura de pastas, proveniência) em [`10-FRONTEND-UI.md`](../10-FRONTEND-UI.md).
 

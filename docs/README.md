@@ -2,7 +2,7 @@
 
 Toda a documentação é em **PT-BR**. Código, identificadores e rotas em **inglês**.
 
-Se você é um agente trabalhando neste repositório, comece por [`../CLAUDE.md`](../CLAUDE.md) — ele tem as regras duras e diz qual documento ler antes de cada tipo de tarefa.
+Comece por [`00-VISAO.md`](00-VISAO.md) e [`01-ARQUITETURA.md`](01-ARQUITETURA.md); os demais documentos são lidos conforme a tarefa.
 
 ---
 

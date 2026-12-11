@@ -2,7 +2,7 @@
 
 NestJS em `:3001`. Todos os schemas de request e response vivem em `packages/shared` como Zod: a API valida a entrada com eles (`ZodValidationPipe`) e tipa a saída com os tipos derivados; a web valida cada resposta com o mesmo schema antes de renderizar. Divergência de contrato vira erro de compilação ou de validação, não tela quebrada.
 
-Não há banco ([ADR 0008](adr/0008-somente-api-sem-banco.md)): toda rota lê o TMDB ao vivo, através do cache. E toda resposta sai **pronta para renderizar** — a API soma, conta, ordena, faixa e nomeia; o frontend formata e diagrama (regra dura 13 do [`CLAUDE.md`](../CLAUDE.md)).
+Não há banco ([ADR 0008](adr/0008-somente-api-sem-banco.md)): toda rota lê o TMDB ao vivo, através do cache. E toda resposta sai **pronta para renderizar** — a API soma, conta, ordena, faixa e nomeia; o frontend formata e diagrama ([ADR 0008](adr/0008-somente-api-sem-banco.md)).
 
 `locale` é aceito em toda rota que devolve texto. Valores: `en-US` (padrão) ou `pt-BR`.
 

@@ -16,8 +16,8 @@ build/
 out/
 *.tsbuildinfo
 
-# Next 16 auto-generates these per-app; agent instructions live in the root
-# CLAUDE.md and docs/. Disabled via `agentRules: false` in next.config.ts.
+# Next 16 auto-generates these per-app; agent instructions are kept local
+# (not tracked). Disabled via `agentRules: false` in next.config.ts.
 apps/web/AGENTS.md
 apps/web/CLAUDE.md
 
@@ -38,3 +38,7 @@ pnpm-debug.log*
 # local safety backups (the project is not under git yet)
 .archive/
 .claude/
+
+# AI-agent instruction files (kept locally, not tracked)
+CLAUDE.md
+AGENTS.md

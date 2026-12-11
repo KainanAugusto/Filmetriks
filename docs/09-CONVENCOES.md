@@ -99,7 +99,7 @@ Buscar dado é do service. Calcular é da função pura. Não há persistência.
 
 Todo peso e limiar sai de `intelligence/constants.ts`, espelhado em [`02-REGRAS-DE-NEGOCIO.md`](02-REGRAS-DE-NEGOCIO.md#constantes-do-sistema). Número mágico em meio a cálculo é bug.
 
-E o cálculo é da API, nunca do frontend: o browser recebe o dado pronto para renderizar (regra dura 13 do [`CLAUDE.md`](../CLAUDE.md)).
+E o cálculo é da API, nunca do frontend: o browser recebe o dado pronto para renderizar ([ADR 0008](adr/0008-somente-api-sem-banco.md)).
 
 ---
 
@@ -130,7 +130,7 @@ chore(deps): bump next to 16.4.0
 
 Escopos: `api`, `web`, `shared`, `docs`, `infra`.
 
-**Mudança de regra de negócio e o doc correspondente vão no mesmo commit.** Código e `docs/` divergindo é o modo de falha mais caro deste projeto — é o que faz o próximo agente implementar em cima de especificação errada. A lista do que exige doc junto está em [`CLAUDE.md`](../CLAUDE.md#o-que-exige-atualizar-documentação-junto).
+**Mudança de regra de negócio e o doc correspondente vão no mesmo commit.** Código e `docs/` divergindo é o modo de falha mais caro deste projeto — é o que faz o próximo agente implementar em cima de especificação errada. Regra geral: se a mudança altera comportamento descrito em algum documento deste diretório, o documento muda junto.
 
 ---
 

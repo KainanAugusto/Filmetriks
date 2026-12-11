@@ -2,7 +2,7 @@
 
 Decisão registrada em [ADR 0007](adr/0007-fontes-de-componentes-ui.md). Este documento é a referência técnica prática: o que está instalado, de onde copiar, e as regras de uso.
 
-O frontend só renderiza o que a API entrega pronto (regra dura 13 do [`CLAUDE.md`](../CLAUDE.md)): componente formata e diagrama, nunca agrega, ordena ou interpola. Isso vale em dobro para gráfico e mapa, onde a tentação de "só somar aqui" é maior.
+O frontend só renderiza o que a API entrega pronto ([ADR 0008](adr/0008-somente-api-sem-banco.md)): componente formata e diagrama, nunca agrega, ordena ou interpola. Isso vale em dobro para gráfico e mapa, onde a tentação de "só somar aqui" é maior.
 
 ---
 
@@ -57,7 +57,7 @@ O Recharts desenha só as colunas por ano e por década de `/analytics` (`compon
 
 **SVG na largura real.** Os SVG próprios desenham com o `viewBox` igual à largura medida do contêiner — `useElementWidth` (`apps/web/src/hooks/use-element-width.ts`), um `ResizeObserver` —, então um rótulo de 12 px continua com 12 px no celular, em vez de encolher junto com um `viewBox` fixo. No render do servidor e no primeiro paint vale uma largura de reserva.
 
-**Todo `<Bar>` leva `isAnimationActive={false}`.** Sem isso, a barra renderiza com altura ~0 neste ambiente — eixos e grid normais, nenhum erro, nenhum aviso de build. Detalhes e como diagnosticar na armadilha de versão do [`CLAUDE.md`](../CLAUDE.md).
+**Todo `<Bar>` leva `isAnimationActive={false}`.** Sem isso, a barra renderiza com altura ~0 neste ambiente — eixos e grid normais, nenhum erro, nenhum aviso de build. Detalhes e como diagnosticar em [`08-ROADMAP.md`](08-ROADMAP.md).
 
 Todo gráfico carrega rótulo de origem (`tmdb-global` / `tmdb-eligible`) e uma tabela equivalente com os mesmos números ([`06-PAGINAS-E-UX.md`](06-PAGINAS-E-UX.md)).
 

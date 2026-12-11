@@ -9,6 +9,9 @@ export const routing = defineRouting({
   locales: ['en-US', 'pt-BR'],
   defaultLocale: 'en-US',
   localePrefix: 'as-needed',
+  // Always open in English: no Accept-Language redirect on `/`. Portuguese is
+  // an explicit choice through the switcher (the `/pt-BR` prefix).
+  localeDetection: false,
 });
 
 export type AppLocale = (typeof routing.locales)[number];

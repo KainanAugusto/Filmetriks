@@ -36,7 +36,7 @@ Três eixos, todos derivados de dado que o TMDB realmente fornece, todos com nom
 
 Nenhum eixo é rotulado como crítica, em nenhum lugar do produto.
 
-Regra derivada, em [`CLAUDE.md`](../../CLAUDE.md): **nenhum dado exibido pode ser fabricado.** Sem inventar eixo, sem rotular voto de usuário como crítica, sem preencher campo vazio com estimativa.
+Regra derivada: **nenhum dado exibido pode ser fabricado.** Sem inventar eixo, sem rotular voto de usuário como crítica, sem preencher campo vazio com estimativa.
 
 ## Consequências
 
